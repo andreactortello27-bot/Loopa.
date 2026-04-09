@@ -1,0 +1,1333 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loopa | Moda Circular de Precisión</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,600;0,800;0,900;1,900&family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Montserrat', 'sans-serif'],
+                    },
+                    colors: {
+                        loopa: {
+                            blue: '#8493BF',
+                            green: '#85A676',
+                            yellow: '#F2D479',
+                            cream: '#F2E9D8',
+                            red: '#D94848',
+                            pink: '#F3CCE0',
+                            black: '#2D2D2D',
+                            white: '#FFFFFF',
+                        }
+                    },
+                    boxShadow: {
+                        'brutal': '6px 6px 0px 0px rgba(45,45,45,1)',
+                        'brutal-lg': '12px 12px 0px 0px rgba(45,45,45,1)',
+                        'brutal-sm': '3px 3px 0px 0px rgba(45,45,45,1)',
+                    },
+                    animation: {
+                        'marquee': 'marquee 20s linear infinite',
+                        'marquee-reverse': 'marquee-reverse 20s linear infinite',
+                        'bounce-slow': 'bounce 3s infinite',
+                        'spin-slow': 'spin 8s linear infinite',
+                    },
+                    keyframes: {
+                        marquee: {
+                            '0%': { transform: 'translateX(0%)' },
+                            '100%': { transform: 'translateX(-100%)' },
+                        },
+                        'marquee-reverse': {
+                            '0%': { transform: 'translateX(-100%)' },
+                            '100%': { transform: 'translateX(0%)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { background-color: #F2E9D8; overflow-x: hidden; }
+        ::-webkit-scrollbar { width: 10px; }
+        ::-webkit-scrollbar-track { background: #F2E9D8; border-left: 2px solid #2D2D2D; }
+        ::-webkit-scrollbar-thumb { background: #8493BF; border: 2px solid #2D2D2D; }
+        
+        /* Grid pattern background for brutalist feel */
+        .bg-grid-pattern {
+            background-image: linear-gradient(#2D2D2D 1px, transparent 1px), linear-gradient(90deg, #2D2D2D 1px, transparent 1px);
+            background-size: 40px 40px;
+            background-color: #F2E9D8;
+        }
+
+        .text-outline {
+            -webkit-text-stroke: 2px #2D2D2D;
+            color: transparent;
+        }
+
+        /* Markdown Styles for AI Output */
+        .ai-content strong { color: #2D2D2D; font-weight: 900; }
+        .ai-content p { margin-bottom: 0.75rem; }
+    </style>
+</head>
+<body class="font-sans text-loopa-black antialiased pb-32 selection:bg-loopa-yellow selection:text-loopa-black">
+
+    <!-- Top Bar Brutalista -->
+    <div class="bg-loopa-black text-loopa-yellow py-3 px-4 border-b-4 border-loopa-black relative z-50 overflow-hidden">
+        <div class="animate-marquee flex gap-8 whitespace-nowrap text-xs md:text-sm font-black uppercase tracking-widest">
+            <span>🔥 GANA $10.000 COP AL REGISTRARTE</span>
+            <span>🔥 MODA CIRCULAR CARIBEÑA</span>
+            <span>🔥 ENVÍOS A BARRANQUILLA, CARTAGENA Y SANTA MARTA</span>
+            <span>🔥 GANA $10.000 COP AL REGISTRARTE</span>
+            <span>🔥 MODA CIRCULAR CARIBEÑA</span>
+        </div>
+    </div>
+
+    <!-- Navbar Maximalista -->
+    <nav class="sticky top-0 w-full z-40 bg-loopa-cream border-b-4 border-loopa-black transition-all shadow-brutal">
+        <div class="max-w-7xl mx-auto px-4 md:px-6 flex justify-between items-center h-20 md:h-24">
+            
+            <!-- Logo -->
+            <a href="#" class="block hover:rotate-3 transition-transform cursor-pointer shrink-0 z-10">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1080" class="w-16 h-16 md:w-20 md:h-20 drop-shadow-sm">
+                  <g transform="translate(540, 440) scale(1.6) translate(-260, -210)">
+                    <circle cx="190" cy="210" r="85" fill="none" stroke="#F3CCE0" stroke-width="65"/>
+                    <circle cx="330" cy="210" r="85" fill="none" stroke="#8493BF" stroke-width="65"/>
+                    <path d="M 275 210 A 85 85 0 0 1 190 295" fill="none" stroke="#F3CCE0" stroke-width="65"/>
+                    <circle cx="190" cy="210" r="22" fill="#F2D479"/>
+                    <circle cx="330" cy="210" r="22" fill="#85A676"/>
+                  </g>
+                  <text x="540" y="800" font-family="Montserrat, sans-serif" font-weight="900" font-size="200" fill="#2D2D2D" text-anchor="middle" letter-spacing="-0.03em">LOOPA<tspan fill="#D94848">.</tspan></text>
+                  <text x="540" y="880" font-family="Montserrat, sans-serif" font-weight="800" font-size="42" fill="#8493BF" text-anchor="middle" letter-spacing="0.1em">MODA CIRCULAR CON PRECISIÓN</text>
+                </svg>
+            </a>
+
+            <!-- Enlaces de Navegación (Desktop) -->
+            <div class="hidden lg:flex items-center gap-2 font-display font-black uppercase text-[11px] xl:text-sm tracking-widest">
+                <a href="#" class="px-4 xl:px-5 py-2 border-2 border-transparent hover:border-loopa-black hover:bg-loopa-pink hover:shadow-brutal-sm transition-all rounded-full">Inicio</a>
+                <a href="javascript:openCatalog()" class="px-4 xl:px-5 py-2 border-2 border-transparent hover:border-loopa-black hover:bg-loopa-yellow hover:shadow-brutal-sm transition-all rounded-full">Catálogo</a>
+                <a href="#vender" class="px-4 xl:px-5 py-2 border-2 border-transparent hover:border-loopa-black hover:bg-loopa-blue text-loopa-black hover:text-white hover:shadow-brutal-sm transition-all rounded-full">Vender Ropa</a>
+                <a href="#datos" class="px-4 xl:px-5 py-2 border-2 border-transparent hover:border-loopa-black hover:bg-loopa-green text-loopa-black hover:text-white hover:shadow-brutal-sm transition-all rounded-full">Nosotros</a>
+            </div>
+
+            <!-- Botones de Acción (Registro y Carrito) -->
+            <div class="flex items-center gap-3 md:gap-4 z-10">
+                <!-- Mi Cuenta / Login -->
+                <button onclick="openAuthModal()" class="flex items-center gap-2 px-3 md:px-5 py-2 md:py-2.5 bg-white border-4 border-loopa-black rounded-full font-black uppercase text-[10px] md:text-xs tracking-widest hover:bg-loopa-blue hover:text-white hover:-translate-y-1 hover:shadow-brutal-sm transition-all">
+                    <i class="ph-bold ph-user text-base md:text-lg"></i>
+                    <span class="hidden sm:inline">Cuenta</span>
+                </button>
+
+                <!-- Carrito -->
+                <button onclick="openCart()" class="relative p-2 md:p-3 bg-loopa-red text-white border-4 border-loopa-black rounded-full hover:bg-loopa-yellow hover:text-loopa-black hover:-translate-y-1 hover:shadow-brutal-sm transition-all">
+                    <i class="ph-bold ph-shopping-cart text-xl"></i>
+                    <span id="cart-badge" class="absolute -top-2 -right-2 bg-loopa-yellow text-loopa-black border-2 border-loopa-black text-[10px] font-black w-6 h-6 rounded-full flex items-center justify-center hidden shadow-sm">0</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header Maximalista (Portada Principal Estructurada) -->
+    <header class="relative w-full overflow-hidden bg-grid-pattern border-b-4 border-loopa-black">
+        <div class="absolute top-10 left-10 w-64 h-64 bg-loopa-pink/60 rounded-full blur-[80px] -z-10"></div>
+        <div class="absolute bottom-20 right-10 w-80 h-80 bg-loopa-blue/50 rounded-full blur-[100px] -z-10"></div>
+        
+        <!-- Cambiado a Flexbox para controlar la proporción 60/40 y liberar espacio para los botones flotantes -->
+        <div class="max-w-7xl mx-auto px-4 md:px-6 py-12 md:py-20 flex flex-col lg:flex-row gap-12 lg:gap-8 items-center relative z-10 min-h-[85vh]">
+            
+            <!-- Columna Texto Brutalista (60% del ancho) -->
+            <div class="w-full lg:w-[55%] xl:w-[60%] text-left space-y-6 md:space-y-8 flex flex-col justify-center relative z-20">
+                
+                <div class="absolute -top-8 -left-2 md:-top-12 md:-left-6 bg-loopa-yellow text-loopa-black border-4 border-loopa-black p-2 md:p-3 rotate-[-5deg] shadow-brutal rounded-xl z-20 animate-bounce-slow inline-block">
+                    <span class="font-display font-black uppercase text-[10px] md:text-xs tracking-widest block text-center">¡100% Higienizado!</span>
+                    <div class="flex justify-center gap-1 mt-1 text-loopa-red">
+                        <i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i>
+                    </div>
+                </div>
+
+                <!-- Etiqueta superior del screenshot integrada al estilo brutalista -->
+                <div class="inline-flex items-center gap-3 bg-white border-4 border-loopa-black text-loopa-black text-[10px] md:text-xs font-bold px-4 py-2 rounded-full uppercase tracking-[0.2em] shadow-brutal-sm w-fit mt-8 md:mt-0">
+                    <span class="w-2 h-2 rounded-full bg-loopa-green animate-pulse"></span>
+                    El Nuevo Estándar del Second-Hand
+                </div>
+
+                <h1 class="font-display font-black text-[4rem] leading-[0.85] md:text-[5.5rem] lg:text-[6.5rem] uppercase tracking-tighter relative z-10">
+                    <span class="block text-loopa-black drop-shadow-md">VÍSTETE</span>
+                    <span class="block text-loopa-red text-outline relative z-10">INCREÍBLE.</span>
+                    <span class="block text-loopa-black drop-shadow-md bg-loopa-pink inline-block px-4 mt-2 border-4 border-loopa-black shadow-brutal rotate-1">CERO DUDAS.</span>
+                </h1>
+                
+                <p class="text-loopa-black text-base md:text-lg font-bold max-w-lg leading-relaxed bg-white border-4 border-loopa-black p-5 shadow-brutal-sm rounded-2xl">
+                    Olvídate de las tallas engañosas y la ropa manchada. Descubre la primera plataforma de ropa de segunda con <span class="bg-loopa-yellow px-2 border-2 border-loopa-black rounded rotate-1 inline-block">historial verificado</span> en la Costa.
+                </p>
+                
+                <div class="flex flex-col sm:flex-row items-center gap-4 pt-2">
+                    <button onclick="openCatalog()" class="w-full sm:w-auto bg-loopa-red text-white font-black text-sm px-8 py-4 rounded-full border-4 border-loopa-black shadow-brutal hover:translate-x-[4px] hover:translate-y-[4px] hover:shadow-none transition-all flex items-center justify-center gap-3 uppercase tracking-widest">
+                        <i class="ph-bold ph-lock-key-open text-xl"></i> Ver Catálogo
+                    </button>
+                    
+                    <button onclick="openOutfitModal()" class="w-full sm:w-auto bg-white text-loopa-black font-black text-sm px-8 py-4 rounded-full border-4 border-loopa-black shadow-brutal hover:translate-x-[4px] hover:translate-y-[4px] hover:shadow-none hover:bg-loopa-yellow transition-all flex items-center justify-center gap-2 uppercase tracking-widest">
+                        <i class="ph-fill ph-sparkle text-loopa-red text-xl"></i> AI Stylist
+                    </button>
+                </div>
+
+                <!-- NUEVO: Tarjeta de Pasaporte Digital incrustada debajo de los botones -->
+                <div class="mt-8 bg-[#FAFAFA] border-4 border-loopa-black p-4 md:p-5 rounded-3xl shadow-brutal w-full max-w-md transform rotate-1 hover:-rotate-1 transition-transform relative z-20">
+                    <div class="flex items-center justify-between mb-4 border-b-4 border-loopa-black pb-3">
+                        <div class="flex items-center gap-2">
+                            <i class="ph-fill ph-seal-check text-loopa-green text-2xl"></i>
+                            <h4 class="font-black text-sm md:text-base uppercase tracking-widest text-loopa-black">Pasaporte Digital</h4>
+                        </div>
+                        <span class="bg-loopa-red text-white text-[9px] uppercase font-black px-2 py-1 border-2 border-loopa-black rounded-full shadow-sm">Ejemplo</span>
+                    </div>
+                    
+                    <div class="flex flex-row gap-4 items-center">
+                        <div class="w-24 h-24 md:w-28 md:h-28 shrink-0 border-4 border-loopa-black rounded-xl overflow-hidden bg-gray-100 shadow-brutal-sm relative">
+                            <img src="https://images.unsplash.com/photo-1551028719-00167b16eac5?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80" alt="Chaqueta" class="w-full h-full object-cover">
+                            <div class="absolute bottom-0 inset-x-0 bg-loopa-black text-white text-[8px] font-black uppercase text-center py-0.5">Talla L</div>
+                        </div>
+                        <div class="flex-1 w-full">
+                            <p class="font-black text-xs md:text-sm uppercase mb-2 text-loopa-black leading-tight">Chaqueta Bomber Premium</p>
+                            <!-- Grid Detallado -->
+                            <div class="grid grid-cols-2 gap-1.5 mb-3">
+                                <div class="bg-loopa-yellow border-2 border-loopa-black px-2 py-1 rounded-md flex justify-between items-center shadow-sm">
+                                    <span class="text-[8px] font-black uppercase tracking-widest text-gray-700">Pecho</span>
+                                    <span class="text-[10px] font-black text-loopa-black">58cm</span>
+                                </div>
+                                <div class="bg-white border-2 border-loopa-black px-2 py-1 rounded-md flex justify-between items-center shadow-sm">
+                                    <span class="text-[8px] font-black uppercase tracking-widest text-gray-700">Largo</span>
+                                    <span class="text-[10px] font-black text-loopa-black">70cm</span>
+                                </div>
+                                <div class="bg-white border-2 border-loopa-black px-2 py-1 rounded-md flex justify-between items-center shadow-sm">
+                                    <span class="text-[8px] font-black uppercase tracking-widest text-gray-700">Manga</span>
+                                    <span class="text-[10px] font-black text-loopa-black">65cm</span>
+                                </div>
+                                <div class="bg-white border-2 border-loopa-black px-2 py-1 rounded-md flex justify-between items-center shadow-sm">
+                                    <span class="text-[8px] font-black uppercase tracking-widest text-gray-700">Hombro</span>
+                                    <span class="text-[10px] font-black text-loopa-black">50cm</span>
+                                </div>
+                            </div>
+                            <div class="flex justify-between items-center text-[9px] font-bold text-gray-500 uppercase">
+                                <span class="flex items-center gap-1 bg-white border border-gray-300 px-1.5 py-0.5 rounded"><i class="ph-bold ph-tag text-loopa-red"></i> 10/10</span>
+                                <span class="flex items-center gap-1 bg-white border border-gray-300 px-1.5 py-0.5 rounded"><i class="ph-bold ph-drop text-loopa-green"></i> Sanitizado</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Columna Imagen Maximalista (40% del ancho) -->
+            <!-- IMPORTANTE: lg:pr-12 xl:pr-16 crea un margen de seguridad para que la imagen NO toque los botones flotantes -->
+            <div class="relative w-full lg:w-[45%] xl:w-[40%] max-w-md mx-auto lg:pr-12 xl:pr-16 mt-10 lg:mt-0 flex justify-center z-10">
+                <div class="absolute inset-0 bg-loopa-blue rounded-[2rem] transform rotate-6 border-4 border-loopa-black shadow-brutal -z-10 lg:mr-12 xl:mr-16"></div>
+                
+                <div class="w-full aspect-[4/5] rounded-[2rem] overflow-hidden border-4 border-loopa-black shadow-brutal-lg bg-white relative z-10 group">
+                    <img src="https://images.unsplash.com/photo-1529139574466-a303027c028c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                         alt="Outfit Streetwear" 
+                         class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                </div>
+            </div>
+            
+        </div>
+    </header>
+
+    <!-- Marquee de Beneficios -->
+    <div class="border-b-[8px] border-loopa-black flex flex-col relative z-20 bg-loopa-black">
+        <div class="bg-loopa-green text-loopa-black py-4 overflow-hidden flex whitespace-nowrap">
+            <div class="animate-marquee flex gap-10 items-center text-xl md:text-2xl font-display font-black uppercase tracking-widest">
+                <span>✦ TALLAS MEDIDAS EN CM EXACTOS</span>
+                <span>✦ HIGIENE CLÍNICA COMPROBADA</span>
+                <span>✦ FOTOGRAFÍAS REALES SIN FILTROS</span>
+                <span>✦ DEVOLUCIONES SIN PEROS</span>
+                <span>✦ TALLAS MEDIDAS EN CM EXACTOS</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- NUEVA SECCIÓN: El Problema (Lotería) -->
+    <section id="problema" class="py-24 md:py-32 px-4 bg-[#FAFAFA] relative z-10 border-b-[8px] border-loopa-black bg-grid-pattern">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16 md:mb-20">
+                <h2 class="font-display font-black text-4xl md:text-5xl lg:text-6xl uppercase tracking-tighter text-loopa-black drop-shadow-[3px_3px_0_#FFF] leading-[1.1] md:leading-[1.1]">
+                    Comprar ropa usada era <br class="hidden md:block"> una lotería... <span class="text-loopa-red inline-block transform rotate-1 bg-loopa-yellow border-4 border-loopa-black px-4 py-1 mt-3 md:mt-0 shadow-brutal-sm">Hasta Hoy.</span>
+                </h2>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Tarjeta 1: Talla -->
+                <div class="bg-white border-4 border-loopa-black p-8 rounded-[2rem] shadow-brutal transform hover:-translate-y-2 transition-transform flex flex-col items-center text-center md:items-start md:text-left">
+                    <div class="w-16 h-16 bg-loopa-blue text-white rounded-full flex items-center justify-center border-4 border-loopa-black shadow-brutal-sm mb-6 transform -rotate-6">
+                        <i class="ph-bold ph-ruler text-3xl"></i>
+                    </div>
+                    <h3 class="font-display font-black text-2xl uppercase mb-3 text-loopa-black leading-tight">La mentira de la Talla</h3>
+                    <p class="font-bold text-sm text-gray-600 leading-relaxed">Compras una 'M' guiándote por la etiqueta y te llega algo encogido que parece 'S'. El dinero a la basura.</p>
+                </div>
+
+                <!-- Tarjeta 2: Filtros -->
+                <div class="bg-white border-4 border-loopa-black p-8 rounded-[2rem] shadow-brutal transform hover:-translate-y-2 transition-transform flex flex-col items-center text-center md:items-start md:text-left md:mt-8">
+                    <div class="w-16 h-16 bg-loopa-pink text-loopa-black rounded-full flex items-center justify-center border-4 border-loopa-black shadow-brutal-sm mb-6 transform rotate-3">
+                        <i class="ph-bold ph-camera-slash text-3xl"></i>
+                    </div>
+                    <h3 class="font-display font-black text-2xl uppercase mb-3 text-loopa-black leading-tight">Filtros que engañan</h3>
+                    <p class="font-bold text-sm text-gray-600 leading-relaxed">El "buen estado" del vendedor esconde motas, desgaste o manchas que las fotos borrosas no muestran.</p>
+                </div>
+
+                <!-- Tarjeta 3: Higiene -->
+                <div class="bg-white border-4 border-loopa-black p-8 rounded-[2rem] shadow-brutal transform hover:-translate-y-2 transition-transform flex flex-col items-center text-center md:items-start md:text-left md:mt-16">
+                    <div class="w-16 h-16 bg-loopa-yellow text-loopa-black rounded-full flex items-center justify-center border-4 border-loopa-black shadow-brutal-sm mb-6 transform -rotate-3">
+                        <i class="ph-bold ph-warning-circle text-3xl"></i>
+                    </div>
+                    <h3 class="font-display font-black text-2xl uppercase mb-3 text-loopa-black leading-tight">Dudas de Higiene</h3>
+                    <p class="font-bold text-sm text-gray-600 leading-relaxed">¿Quién la usó? ¿Huele a guardado? La incertidumbre mata tus ganas de ahorrar y ayudar al planeta.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN: Datos Exactos -->
+    <section id="datos" class="py-28 md:py-32 px-4 bg-white relative z-10 border-b-[8px] border-loopa-black">
+        <div class="max-w-7xl mx-auto flex flex-col lg:flex-row gap-16 lg:gap-12 xl:gap-20 items-center justify-between">
+            <!-- Columna Texto y Features (55% Ancho) -->
+            <div class="w-full lg:w-[55%] space-y-10 mt-8 md:mt-0">
+                <div class="relative">
+                    <h2 class="font-display font-black text-[3.5rem] xl:text-[4.5rem] uppercase tracking-tighter text-loopa-black leading-[0.9]">
+                        Transformamos <br> la ropa en <br>
+                        <span class="text-loopa-red text-outline">Datos</span> <span class="text-loopa-red relative">
+                            EXACTOS.
+                            <svg class="absolute -bottom-2 left-0 w-full h-4 text-loopa-yellow/50 -z-10" viewBox="0 0 100 20" preserveAspectRatio="none"><path d="M0,10 Q50,20 100,10 L100,20 L0,20 Z" fill="currentColor"></path></svg>
+                        </span>
+                    </h2>
+                    <p class="mt-8 text-lg font-bold text-loopa-black max-w-lg leading-relaxed border-l-4 border-loopa-blue pl-4 bg-white/80 p-2">
+                        No somos un marketplace común. Somos un filtro tecnológico de confianza. Cada prenda que entra a Loopa es auditada, medida en centímetros y lavada industrialmente.
+                    </p>
+                </div>
+
+                <div class="space-y-8 bg-white border-4 border-loopa-black p-6 md:p-8 rounded-3xl shadow-brutal">
+                    <!-- Feature 1 -->
+                    <div class="flex gap-4 items-start">
+                        <div class="w-12 h-12 rounded-full bg-loopa-green border-2 border-loopa-black flex items-center justify-center text-white shrink-0 shadow-brutal-sm mt-1">
+                            <i class="ph-bold ph-ruler text-xl"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-black text-xl md:text-2xl uppercase tracking-tight text-loopa-black mb-1">Talla Específica, no etiquetas</h4>
+                            <p class="text-gray-600 font-bold text-sm">Las etiquetas mienten. Nosotros publicamos las medidas exactas (pecho, largo, cintura) para que sepas exactamente cómo te va a quedar.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="w-full border-t-2 border-dashed border-gray-300"></div>
+
+                    <!-- Feature 2 -->
+                    <div class="flex gap-4 items-start">
+                        <div class="w-12 h-12 rounded-full bg-loopa-blue border-2 border-loopa-black flex items-center justify-center text-white shrink-0 shadow-brutal-sm mt-1">
+                            <i class="ph-bold ph-drop text-xl"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-black text-xl md:text-2xl uppercase tracking-tight text-loopa-black mb-1">Sanitización Lista para Estrenar</h4>
+                            <p class="text-gray-600 font-bold text-sm">Limpieza profunda profesional. Te llega oliendo a nuevo, sin bacterias y lista para tu plan del fin de semana.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Box de Garantía -->
+                <div class="bg-loopa-pink/20 border-4 border-loopa-pink p-6 md:p-8 rounded-3xl shadow-brutal-sm flex gap-4 items-center transform hover:rotate-1 transition-transform">
+                    <div class="w-12 h-12 rounded bg-loopa-red border-2 border-loopa-black flex items-center justify-center text-white shrink-0">
+                        <i class="ph-bold ph-check text-2xl"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-black text-loopa-red uppercase tracking-widest text-sm mb-1">Garantía Loopa</h4>
+                        <p class="text-loopa-black font-bold text-sm">Si la medida de nuestro catálogo no coincide contigo, <strong>te devolvemos el dinero</strong>. Nosotros asumimos el riesgo.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Columna Imagen Pasaporte Digital (40% Ancho) -->
+            <div class="relative w-full lg:w-[40%] max-w-lg mx-auto lg:mx-0">
+                <div class="absolute inset-0 bg-loopa-yellow rounded-[2rem] transform translate-x-4 translate-y-4 md:translate-x-6 md:translate-y-6 border-4 border-loopa-black shadow-brutal -z-10"></div>
+                
+                <div class="bg-white border-4 border-loopa-black rounded-[2rem] overflow-hidden shadow-brutal flex flex-col group">
+                    <div class="relative h-80 border-b-4 border-loopa-black bg-gray-100 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1551028719-00167b16eac5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Chaqueta" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                        <div class="absolute top-4 right-4 bg-loopa-red text-white border-2 border-loopa-black font-black text-[10px] md:text-xs uppercase px-4 py-2 rounded-full shadow-brutal-sm transform rotate-2">
+                            Validado por Loopa
+                        </div>
+                    </div>
+                    
+                    <div class="p-6 md:p-8 bg-white">
+                        <h4 class="font-display font-black text-2xl uppercase flex items-center gap-2 mb-1 text-loopa-black">
+                            <i class="ph-fill ph-seal-check text-loopa-green text-3xl"></i> Pasaporte Digital
+                        </h4>
+                        <p class="text-xs text-gray-500 font-bold uppercase tracking-widest mb-6">Chaqueta Bomber Premium</p>
+                        
+                        <div class="space-y-4">
+                            <div class="flex justify-between items-center bg-[#FAFAFA] border-2 border-loopa-black p-4 rounded-xl shadow-brutal-sm">
+                                <span class="text-[10px] md:text-xs font-black text-gray-500 uppercase tracking-widest">Talla Específica</span>
+                                <span class="font-black text-loopa-blue text-lg">L <span class="text-xs text-gray-400 font-bold">/ Ancho: 58cm</span></span>
+                            </div>
+                            <div class="flex justify-between items-center bg-[#FAFAFA] border-2 border-loopa-black p-4 rounded-xl shadow-brutal-sm">
+                                <span class="text-[10px] md:text-xs font-black text-gray-500 uppercase tracking-widest">Calidad</span>
+                                <span class="text-loopa-yellow text-xl"><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star-half"></i></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+    </section>
+
+    <!-- SECCIÓN: Catálogo Destacado -->
+    <section id="catalogo-preview" class="py-28 md:py-32 px-4 bg-loopa-pink relative z-10 border-b-[8px] border-loopa-black bg-grid-pattern">
+        <div class="max-w-7xl mx-auto mt-8 md:mt-0">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-12 gap-6">
+                <div>
+                    <span class="bg-white border-2 border-loopa-black text-loopa-black font-black uppercase tracking-widest text-[10px] py-1 px-3 rounded-full mb-4 inline-block shadow-brutal-sm transform -rotate-2">Recién Llegados</span>
+                    <h2 class="font-display font-black text-5xl md:text-7xl uppercase tracking-tighter text-loopa-black drop-shadow-[4px_4px_0_#FFF] leading-none">
+                        DROP 01 <span class="text-loopa-red block md:inline">LIVE.</span>
+                    </h2>
+                </div>
+                <button onclick="openCatalog()" class="bg-loopa-black text-white font-black uppercase text-xs md:text-sm px-8 py-4 rounded-xl border-4 border-loopa-black shadow-brutal hover:translate-x-[4px] hover:translate-y-[4px] hover:shadow-none transition-all flex items-center gap-2 shrink-0">
+                    Ver Catálogo Completo <i class="ph-bold ph-arrow-right text-xl"></i>
+                </button>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Item Destacado 1 (Parte Superior) -->
+                <div class="border-4 border-loopa-black rounded-2xl overflow-hidden bg-white shadow-brutal flex flex-col group relative transform hover:-translate-y-2 transition-transform">
+                    <div class="h-72 bg-gray-200 border-b-4 border-loopa-black relative overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1551028719-00167b16eac5?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Chaqueta Bomber" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute top-3 left-3 bg-loopa-green border-2 border-loopa-black text-white font-black px-3 py-1 text-[10px] uppercase shadow-brutal-sm transform -rotate-2">100% Higienizado</div>
+                        <div class="absolute bottom-3 left-3 bg-white border-2 border-loopa-black font-black px-2 py-1 text-[10px] uppercase shadow-brutal-sm">Talla L</div>
+                    </div>
+                    <div class="p-6 flex flex-col flex-1">
+                        <h3 class="font-display font-black text-xl uppercase leading-tight mb-1">Chaqueta Bomber</h3>
+                        <p class="font-black text-loopa-red text-2xl mb-4">$95.000</p>
+                        
+                        <!-- NUEVO: Medidas Ultra Detalladas 2x2 -->
+                        <div class="grid grid-cols-2 gap-2 mb-4">
+                            <div class="bg-loopa-yellow border-2 border-loopa-black px-2 py-1.5 rounded-lg shadow-brutal-sm flex flex-col items-center justify-center">
+                                <span class="block text-[8px] font-black uppercase tracking-widest text-loopa-black mb-0.5">Pecho</span>
+                                <span class="block text-xs font-black text-loopa-black">58<span class="text-[8px] ml-0.5">CM</span></span>
+                            </div>
+                            <div class="bg-white border-2 border-loopa-black px-2 py-1.5 rounded-lg shadow-brutal-sm flex flex-col items-center justify-center">
+                                <span class="block text-[8px] font-black uppercase tracking-widest text-gray-500 mb-0.5">Largo</span>
+                                <span class="block text-xs font-black text-loopa-black">70<span class="text-[8px] ml-0.5">CM</span></span>
+                            </div>
+                            <div class="bg-white border-2 border-loopa-black px-2 py-1.5 rounded-lg shadow-brutal-sm flex flex-col items-center justify-center">
+                                <span class="block text-[8px] font-black uppercase tracking-widest text-gray-500 mb-0.5">Hombro</span>
+                                <span class="block text-xs font-black text-loopa-black">50<span class="text-[8px] ml-0.5">CM</span></span>
+                            </div>
+                            <div class="bg-white border-2 border-loopa-black px-2 py-1.5 rounded-lg shadow-brutal-sm flex flex-col items-center justify-center">
+                                <span class="block text-[8px] font-black uppercase tracking-widest text-gray-500 mb-0.5">Manga</span>
+                                <span class="block text-xs font-black text-loopa-black">65<span class="text-[8px] ml-0.5">CM</span></span>
+                            </div>
+                        </div>
+
+                        <!-- Trazabilidad Block -->
+                        <div class="bg-gray-50 border-2 border-loopa-black p-3 rounded-xl mb-6 shadow-brutal-sm relative">
+                            <span class="absolute -top-2.5 left-2 bg-loopa-yellow text-loopa-black font-black text-[8px] uppercase tracking-widest px-2 py-0.5 border-2 border-loopa-black rounded-full">Trazabilidad</span>
+                            <ul class="text-[9px] font-bold uppercase tracking-widest text-gray-500 space-y-1 mt-1">
+                                <li class="flex items-center gap-1"><i class="ph-bold ph-map-pin text-loopa-blue text-xs"></i> Origen: <span class="text-loopa-black ml-auto">Bogotá, CO</span></li>
+                                <li class="flex items-center gap-1"><i class="ph-bold ph-tag text-loopa-red text-xs"></i> Estado: <span class="text-loopa-black ml-auto">10/10 (Casi nueva)</span></li>
+                                <li class="flex items-center gap-1"><i class="ph-bold ph-drop text-loopa-green text-xs"></i> Sanitización: <span class="text-loopa-black ml-auto">Aprobada</span></li>
+                            </ul>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-3 mt-auto">
+                            <button onclick="openItemAI('Chaqueta Bomber')" class="py-3 bg-loopa-yellow border-2 border-loopa-black text-loopa-black font-black uppercase text-[10px] rounded-lg shadow-brutal-sm hover:bg-white transition-colors flex items-center justify-center gap-1">
+                                <i class="ph-fill ph-sparkle text-sm"></i> Stylist IA
+                            </button>
+                            <button onclick="addToCart(event, 95000, 'Chaqueta Bomber')" class="py-3 bg-loopa-black border-2 border-loopa-black text-white font-black uppercase text-[10px] rounded-lg hover:bg-loopa-blue hover:border-loopa-blue transition-colors flex items-center justify-center">
+                                Comprar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item Destacado 2 (Parte Superior) -->
+                <div class="border-4 border-loopa-black rounded-2xl overflow-hidden bg-white shadow-brutal flex flex-col group relative transform hover:-translate-y-2 transition-transform">
+                    <div class="h-72 bg-gray-200 border-b-4 border-loopa-black relative overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Hoodie Oversize" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute top-3 left-3 bg-loopa-green border-2 border-loopa-black text-white font-black px-3 py-1 text-[10px] uppercase shadow-brutal-sm transform -rotate-2">100% Higienizado</div>
+                        <div class="absolute bottom-3 left-3 bg-white border-2 border-loopa-black font-black px-2 py-1 text-[10px] uppercase shadow-brutal-sm">Talla M</div>
+                    </div>
+                    <div class="p-6 flex flex-col flex-1">
+                        <h3 class="font-display font-black text-xl uppercase leading-tight mb-1">Hoodie Blank Core</h3>
+                        <p class="font-black text-loopa-red text-2xl mb-4">$75.000</p>
+
+                        <!-- NUEVO: Medidas Ultra Detalladas 2x2 -->
+                        <div class="grid grid-cols-2 gap-2 mb-4">
+                            <div class="bg-loopa-yellow border-2 border-loopa-black px-2 py-1.5 rounded-lg shadow-brutal-sm flex flex-col items-center justify-center">
+                                <span class="block text-[8px] font-black uppercase tracking-widest text-loopa-black mb-0.5">Pecho</span>
+                                <span class="block text-xs font-black text-loopa-black">55<span class="text-[8px] ml-0.5">CM</span></span>
+                            </div>
+                            <div class="bg-white border-2 border-loopa-black px-2 py-1.5 rounded-lg shadow-brutal-sm flex flex-col items-center justify-center">
+                                <span class="block text-[8px] font-black uppercase tracking-widest text-gray-500 mb-0.5">Largo</span>
+                                <span class="block text-xs font-black text-loopa-black">68<span class="text-[8px] ml-0.5">CM</span></span>
+                            </div>
+                            <div class="bg-white border-2 border-loopa-black px-2 py-1.5 rounded-lg shadow-brutal-sm flex flex-col items-center justify-center">
+                                <span class="block text-[8px] font-black uppercase tracking-widest text-gray-500 mb-0.5">Hombro</span>
+                                <span class="block text-xs font-black text-loopa-black">48<span class="text-[8px] ml-0.5">CM</span></span>
+                            </div>
+                            <div class="bg-white border-2 border-loopa-black px-2 py-1.5 rounded-lg shadow-brutal-sm flex flex-col items-center justify-center">
+                                <span class="block text-[8px] font-black uppercase tracking-widest text-gray-500 mb-0.5">Manga</span>
+                                <span class="block text-xs font-black text-loopa-black">62<span class="text-[8px] ml-0.5">CM</span></span>
+                            </div>
+                        </div>
+
+                        <!-- Trazabilidad Block -->
+                        <div class="bg-gray-50 border-2 border-loopa-black p-3 rounded-xl mb-6 shadow-brutal-sm relative">
+                            <span class="absolute -top-2.5 left-2 bg-loopa-yellow text-loopa-black font-black text-[8px] uppercase tracking-widest px-2 py-0.5 border-2 border-loopa-black rounded-full">Trazabilidad</span>
+                            <ul class="text-[9px] font-bold uppercase tracking-widest text-gray-500 space-y-1 mt-1">
+                                <li class="flex items-center gap-1"><i class="ph-bold ph-map-pin text-loopa-blue text-xs"></i> Origen: <span class="text-loopa-black ml-auto">Medellín, CO</span></li>
+                                <li class="flex items-center gap-1"><i class="ph-bold ph-tag text-loopa-red text-xs"></i> Estado: <span class="text-loopa-black ml-auto">9/10 (Leve uso)</span></li>
+                                <li class="flex items-center gap-1"><i class="ph-bold ph-drop text-loopa-green text-xs"></i> Sanitización: <span class="text-loopa-black ml-auto">Aprobada</span></li>
+                            </ul>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-3 mt-auto">
+                            <button onclick="openItemAI('Hoodie Blank Core')" class="py-3 bg-loopa-yellow border-2 border-loopa-black text-loopa-black font-black uppercase text-[10px] rounded-lg shadow-brutal-sm hover:bg-white transition-colors flex items-center justify-center gap-1">
+                                <i class="ph-fill ph-sparkle text-sm"></i> Stylist IA
+                            </button>
+                            <button onclick="addToCart(event, 75000, 'Hoodie Blank Core')" class="py-3 bg-loopa-black border-2 border-loopa-black text-white font-black uppercase text-[10px] rounded-lg hover:bg-loopa-blue hover:border-loopa-blue transition-colors flex items-center justify-center">
+                                Comprar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item Destacado 3 (Parte Inferior) -->
+                <div class="border-4 border-loopa-black rounded-2xl overflow-hidden bg-white shadow-brutal flex flex-col group relative transform hover:-translate-y-2 transition-transform hidden md:flex">
+                    <div class="h-72 bg-gray-200 border-b-4 border-loopa-black relative overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1541099649105-f69ad21f3246?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Pantalón Denim" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute top-3 left-3 bg-loopa-green border-2 border-loopa-black text-white font-black px-3 py-1 text-[10px] uppercase shadow-brutal-sm transform -rotate-2">100% Higienizado</div>
+                        <div class="absolute bottom-3 left-3 bg-white border-2 border-loopa-black font-black px-2 py-1 text-[10px] uppercase shadow-brutal-sm">Talla 32 / W:40cm</div>
+                    </div>
+                    <div class="p-6 flex flex-col flex-1">
+                        <h3 class="font-display font-black text-xl uppercase leading-tight mb-1">Jeans Y2K Cargo</h3>
+                        <p class="font-black text-loopa-red text-2xl mb-4">$85.000</p>
+
+                        <!-- NUEVO: Medidas Ultra Detalladas 2x2 (Bottoms) -->
+                        <div class="grid grid-cols-2 gap-2 mb-4">
+                            <div class="bg-loopa-yellow border-2 border-loopa-black px-2 py-1.5 rounded-lg shadow-brutal-sm flex flex-col items-center justify-center">
+                                <span class="block text-[8px] font-black uppercase tracking-widest text-loopa-black mb-0.5">Cintura</span>
+                                <span class="block text-xs font-black text-loopa-black">42<span class="text-[8px] ml-0.5">CM</span></span>
+                            </div>
+                            <div class="bg-white border-2 border-loopa-black px-2 py-1.5 rounded-lg shadow-brutal-sm flex flex-col items-center justify-center">
+                                <span class="block text-[8px] font-black uppercase tracking-widest text-gray-500 mb-0.5">Cadera</span>
+                                <span class="block text-xs font-black text-loopa-black">52<span class="text-[8px] ml-0.5">CM</span></span>
+                            </div>
+                            <div class="bg-white border-2 border-loopa-black px-2 py-1.5 rounded-lg shadow-brutal-sm flex flex-col items-center justify-center">
+                                <span class="block text-[8px] font-black uppercase tracking-widest text-gray-500 mb-0.5">Tiro</span>
+                                <span class="block text-xs font-black text-loopa-black">30<span class="text-[8px] ml-0.5">CM</span></span>
+                            </div>
+                            <div class="bg-white border-2 border-loopa-black px-2 py-1.5 rounded-lg shadow-brutal-sm flex flex-col items-center justify-center">
+                                <span class="block text-[8px] font-black uppercase tracking-widest text-gray-500 mb-0.5">Largo</span>
+                                <span class="block text-xs font-black text-loopa-black">105<span class="text-[8px] ml-0.5">CM</span></span>
+                            </div>
+                        </div>
+
+                        <!-- Trazabilidad Block -->
+                        <div class="bg-gray-50 border-2 border-loopa-black p-3 rounded-xl mb-6 shadow-brutal-sm relative">
+                            <span class="absolute -top-2.5 left-2 bg-loopa-yellow text-loopa-black font-black text-[8px] uppercase tracking-widest px-2 py-0.5 border-2 border-loopa-black rounded-full">Trazabilidad</span>
+                            <ul class="text-[9px] font-bold uppercase tracking-widest text-gray-500 space-y-1 mt-1">
+                                <li class="flex items-center gap-1"><i class="ph-bold ph-map-pin text-loopa-blue text-xs"></i> Origen: <span class="text-loopa-black ml-auto">Barranquilla, CO</span></li>
+                                <li class="flex items-center gap-1"><i class="ph-bold ph-tag text-loopa-red text-xs"></i> Estado: <span class="text-loopa-black ml-auto">9.5/10</span></li>
+                                <li class="flex items-center gap-1"><i class="ph-bold ph-drop text-loopa-green text-xs"></i> Sanitización: <span class="text-loopa-black ml-auto">Aprobada</span></li>
+                            </ul>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-3 mt-auto">
+                            <button onclick="openItemAI('Jeans Y2K Cargo')" class="py-3 bg-loopa-yellow border-2 border-loopa-black text-loopa-black font-black uppercase text-[10px] rounded-lg shadow-brutal-sm hover:bg-white transition-colors flex items-center justify-center gap-1">
+                                <i class="ph-fill ph-sparkle text-sm"></i> Stylist IA
+                            </button>
+                            <button onclick="addToCart(event, 85000, 'Jeans Y2K Cargo')" class="py-3 bg-loopa-black border-2 border-loopa-black text-white font-black uppercase text-[10px] rounded-lg hover:bg-loopa-blue hover:border-loopa-blue transition-colors flex items-center justify-center">
+                                Comprar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN: Vender Ropa -->
+    <section id="vender" class="py-28 md:py-32 px-4 bg-loopa-blue relative z-10 border-b-[8px] border-loopa-black bg-grid-pattern">
+        <div class="max-w-6xl mx-auto mt-8 md:mt-0">
+            <div class="text-center mb-16 relative">
+                <h2 class="font-display font-black text-4xl md:text-6xl uppercase text-white tracking-tighter drop-shadow-[4px_4px_0_#2D2D2D] mb-6">
+                    Haz <span class="text-loopa-yellow text-outline">Cash</span> con <br>tu ropa olvidada.
+                </h2>
+                <p class="text-white font-bold text-lg md:text-xl max-w-2xl mx-auto bg-loopa-black/20 p-4 border-2 border-loopa-black rounded-xl">Tú separas lo que ya no usas, nosotros hacemos la magia. Circularidad sin esfuerzo en 3 pasos.</p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8 lg:gap-10">
+                <!-- Paso 1 -->
+                <div class="bg-white border-4 border-loopa-black rounded-3xl p-8 shadow-brutal transform hover:-translate-y-2 transition-transform">
+                    <div class="w-16 h-16 bg-loopa-pink border-4 border-loopa-black rounded-full flex items-center justify-center text-2xl font-black mb-6 shadow-brutal-sm -ml-2 -mt-2">1</div>
+                    <h3 class="font-display font-black text-2xl uppercase mb-3 text-loopa-black">Filtra</h3>
+                    <p class="font-bold text-sm text-gray-600 leading-relaxed">Revisa tu clóset y separa la ropa en excelente estado que ya no te pones. Ropa de marca o streetwear tiene prioridad.</p>
+                </div>
+                <!-- Paso 2 -->
+                <div class="bg-white border-4 border-loopa-black rounded-3xl p-8 shadow-brutal transform hover:-translate-y-2 transition-transform md:mt-8">
+                    <div class="w-16 h-16 bg-loopa-yellow border-4 border-loopa-black rounded-full flex items-center justify-center text-2xl font-black mb-6 shadow-brutal-sm -ml-2 -mt-2">2</div>
+                    <h3 class="font-display font-black text-2xl uppercase mb-3 text-loopa-black">Recogemos</h3>
+                    <p class="font-bold text-sm text-gray-600 leading-relaxed">Programamos la recogida en la puerta de tu casa. Hacemos la auditoría clínica, medimos al milímetro y tomamos las fotos pro.</p>
+                </div>
+                <!-- Paso 3 -->
+                <div class="bg-white border-4 border-loopa-black rounded-3xl p-8 shadow-brutal transform hover:-translate-y-2 transition-transform md:mt-16">
+                    <div class="w-16 h-16 bg-loopa-green text-white border-4 border-loopa-black rounded-full flex items-center justify-center text-2xl font-black mb-6 shadow-brutal-sm -ml-2 -mt-2">3</div>
+                    <h3 class="font-display font-black text-2xl uppercase mb-3 text-loopa-black">Cobras</h3>
+                    <p class="font-bold text-sm text-gray-600 leading-relaxed">Cuando tu prenda se venda, recibes tu dinero por Nequi o Bancolombia, o lo usas como saldo Loopa con un bonus extra.</p>
+                </div>
+            </div>
+            
+            <div class="mt-16 text-center">
+                <a href="https://wa.me/573173089057?text=Hola%20Loopa%2C%20quiero%20vender%20mi%20ropa!" target="_blank" class="inline-flex items-center gap-3 bg-loopa-yellow text-loopa-black font-black text-lg md:text-xl px-10 py-5 rounded-full border-4 border-loopa-black shadow-brutal hover:translate-x-[4px] hover:translate-y-[4px] hover:shadow-none transition-all uppercase tracking-widest">
+                    <i class="ph-bold ph-whatsapp-logo text-2xl md:text-3xl"></i> Quiero Vender Ropa
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN: Embudo VIP -->
+    <section id="embudo" class="py-28 md:py-32 px-4 bg-[#F2E9D8] relative z-10 border-b-[8px] border-loopa-black">
+        <div class="max-w-6xl mx-auto mt-8 md:mt-0">
+            <div class="text-center mb-16 relative">
+                <h2 class="font-display font-black text-5xl md:text-7xl uppercase text-loopa-black tracking-tighter inline-block relative">
+                    <span class="bg-loopa-yellow border-4 border-loopa-black px-6 py-2 shadow-brutal inline-block rotate-1 text-outline text-white">LISTA VIP</span>
+                </h2>
+                <div class="absolute top-1/2 left-1/4 text-loopa-pink drop-shadow-[3px_3px_0_#2D2D2D] -translate-x-12 hidden md:block"><i class="ph-fill ph-sparkle text-5xl"></i></div>
+            </div>
+
+            <div class="grid lg:grid-cols-2 gap-0 border-4 border-loopa-black rounded-[3rem] overflow-hidden shadow-brutal-lg bg-white">
+                
+                <!-- Lado Izquierdo: Beneficios -->
+                <div class="p-10 md:p-16 bg-loopa-blue border-b-4 lg:border-b-0 lg:border-r-4 border-loopa-black relative overflow-hidden flex flex-col justify-center text-white">
+                    <span class="bg-loopa-black text-loopa-yellow font-black uppercase tracking-widest text-[10px] py-2 px-4 rounded-full w-fit mb-6 border-2 border-loopa-black shadow-brutal-sm rotate-[-2deg]">Exclusivo</span>
+                    
+                    <h3 class="font-display font-black text-4xl md:text-5xl uppercase mb-6 leading-none drop-shadow-[3px_3px_0_#2D2D2D]">Entra al club<br>y gana.</h3>
+                    
+                    <div class="space-y-6 mt-6">
+                        <div class="flex items-center gap-5 bg-white text-loopa-black p-4 rounded-2xl border-4 border-loopa-black shadow-brutal-sm transform hover:rotate-1 transition-transform">
+                            <div class="w-12 h-12 bg-loopa-red text-white rounded-full flex items-center justify-center border-2 border-loopa-black shrink-0"><i class="ph-bold ph-money text-xl"></i></div>
+                            <span class="font-black text-sm md:text-base uppercase tracking-wide">Bono de $10.000 COP.</span>
+                        </div>
+                        <div class="flex items-center gap-5 bg-white text-loopa-black p-4 rounded-2xl border-4 border-loopa-black shadow-brutal-sm transform hover:-rotate-1 transition-transform">
+                            <div class="w-12 h-12 bg-loopa-green text-white rounded-full flex items-center justify-center border-2 border-loopa-black shrink-0"><i class="ph-bold ph-lock-key-open text-xl"></i></div>
+                            <span class="font-black text-sm md:text-base uppercase tracking-wide">Acceso VIP 24h antes.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Lado Derecho: Formulario -->
+                <div class="p-10 md:p-16 relative bg-white flex flex-col justify-center" id="form-wrapper">
+                    <form id="funnel-form" class="space-y-6">
+                        <div>
+                            <label class="block font-black uppercase text-loopa-black mb-2 tracking-wider text-[10px]">Tu Nombre Completo</label>
+                            <input type="text" name="nombre" required class="w-full border-4 border-loopa-black rounded-xl px-4 py-3 focus:outline-none focus:bg-loopa-pink focus:text-loopa-black transition-colors font-bold text-sm shadow-brutal-sm placeholder-gray-400" placeholder="Ej: Maria Perez">
+                        </div>
+                        
+                        <div>
+                            <label class="block font-black uppercase text-loopa-black mb-2 tracking-wider text-[10px]">Correo Electrónico</label>
+                            <input type="email" name="email" required class="w-full border-4 border-loopa-black rounded-xl px-4 py-3 focus:outline-none focus:bg-loopa-yellow transition-colors font-bold text-sm shadow-brutal-sm placeholder-gray-400" placeholder="hola@ejemplo.com">
+                        </div>
+
+                        <div>
+                            <label class="block font-black uppercase text-loopa-black mb-3 tracking-wider text-[10px]">¿Qué buscas primero?</label>
+                            <div class="grid grid-cols-2 gap-4">
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="ropa" value="mujer" class="peer sr-only">
+                                    <div class="text-center py-3 border-4 border-loopa-black rounded-xl peer-checked:bg-loopa-green peer-checked:shadow-brutal-sm font-black uppercase text-xs transition-all text-gray-400 peer-checked:text-white bg-gray-50">Ropa Mujer</div>
+                                </label>
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="ropa" value="hombre" class="peer sr-only">
+                                    <div class="text-center py-3 border-4 border-loopa-black rounded-xl peer-checked:bg-loopa-blue peer-checked:shadow-brutal-sm font-black uppercase text-xs transition-all text-gray-400 peer-checked:text-white bg-gray-50">Ropa Hombre</div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="w-full bg-loopa-red text-white font-black py-4 rounded-xl uppercase tracking-widest text-sm border-4 border-loopa-black shadow-brutal hover:translate-x-[4px] hover:translate-y-[4px] hover:shadow-none transition-all mt-4 flex justify-center items-center gap-2">
+                            <span>Quiero mi Bono</span> <i class="ph-bold ph-arrow-right"></i>
+                        </button>
+                    </form>
+
+                    <div id="success-state" class="hidden absolute inset-0 bg-loopa-yellow border-4 border-loopa-black m-4 rounded-[2rem] flex-col items-center justify-center text-center p-10 z-10 shadow-brutal">
+                        <i class="ph-fill ph-seal-check text-7xl text-loopa-black mb-4"></i>
+                        <h3 class="font-display font-black text-4xl uppercase mb-4 text-loopa-black drop-shadow-[2px_2px_0_#FFF]">¡Estás dentro!</h3>
+                        <p class="text-loopa-black font-bold text-sm max-w-sm border-2 border-loopa-black bg-white p-4 rounded-xl shadow-brutal-sm">Hemos guardado tu bono de $10.000 COP. Revisa tu correo pronto.</p>
+                        <button onclick="location.reload()" class="mt-8 bg-loopa-black text-white font-black px-8 py-3 rounded-full uppercase text-xs border-2 border-loopa-black shadow-brutal-sm hover:translate-y-1 hover:shadow-none transition-all">Volver al inicio</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Maximalista Organizado -->
+    <footer class="bg-loopa-black border-t-4 border-loopa-black relative z-20 overflow-hidden text-loopa-cream">
+        <!-- Decoración de fondo -->
+        <div class="absolute -top-32 -right-32 w-64 h-64 bg-loopa-blue/20 rounded-full blur-[80px] pointer-events-none"></div>
+        <div class="absolute -bottom-32 -left-32 w-80 h-80 bg-loopa-red/20 rounded-full blur-[100px] pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 md:px-6 py-16 lg:py-24 relative z-10">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-8">
+                
+                <!-- Columna 1: Marca y Logo -->
+                <div class="flex flex-col items-start lg:pr-4">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1080" class="w-32 h-32 md:w-40 md:h-40 mb-6 drop-shadow-[4px_4px_0_#F2D479]">
+                      <g transform="translate(540, 440) scale(1.6) translate(-260, -210)">
+                        <circle cx="190" cy="210" r="85" fill="none" stroke="#F3CCE0" stroke-width="65"/>
+                        <circle cx="330" cy="210" r="85" fill="none" stroke="#8493BF" stroke-width="65"/>
+                        <path d="M 275 210 A 85 85 0 0 1 190 295" fill="none" stroke="#F3CCE0" stroke-width="65"/>
+                        <circle cx="190" cy="210" r="22" fill="#F2D479"/>
+                        <circle cx="330" cy="210" r="22" fill="#85A676"/>
+                      </g>
+                      <text x="540" y="800" font-family="Montserrat, sans-serif" font-weight="900" font-size="200" fill="#FFFFFF" text-anchor="middle" letter-spacing="-0.03em">LOOPA<tspan fill="#D94848">.</tspan></text>
+                      <text x="540" y="880" font-family="Montserrat, sans-serif" font-weight="800" font-size="42" fill="#85A676" text-anchor="middle" letter-spacing="0.1em">MODA CIRCULAR CON PRECISIÓN</text>
+                    </svg>
+                    <p class="font-bold text-sm tracking-wide text-gray-400 mb-6 leading-relaxed">
+                        La primera plataforma de ropa de segunda mano con <strong class="text-white">historial verificado y sanitización clínica</strong> en la Costa.
+                    </p>
+                    <div class="flex gap-3">
+                        <a href="https://www.instagram.com/loopa_sm" target="_blank" class="w-10 h-10 rounded-full border-2 border-loopa-cream flex items-center justify-center hover:bg-loopa-pink hover:text-loopa-black hover:border-loopa-pink transition-all transform hover:-translate-y-1"><i class="ph-bold ph-instagram-logo text-xl"></i></a>
+                        <a href="https://wa.me/573173089057" target="_blank" class="w-10 h-10 rounded-full border-2 border-loopa-cream flex items-center justify-center hover:bg-loopa-green hover:text-loopa-black hover:border-loopa-green transition-all transform hover:-translate-y-1"><i class="ph-bold ph-whatsapp-logo text-xl"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full border-2 border-loopa-cream flex items-center justify-center hover:bg-loopa-blue hover:text-loopa-black hover:border-loopa-blue transition-all transform hover:-translate-y-1"><i class="ph-bold ph-tiktok-logo text-xl"></i></a>
+                    </div>
+                </div>
+
+                <!-- Columna 2: Explorar -->
+                <div class="lg:pl-8">
+                    <h4 class="font-display font-black text-xl uppercase tracking-widest text-loopa-yellow mb-6">Explorar</h4>
+                    <ul class="space-y-4 font-bold text-sm uppercase tracking-wider text-gray-300">
+                        <li><a href="javascript:openCatalog()" class="hover:text-loopa-yellow transition-colors flex items-center gap-2"><i class="ph-bold ph-arrow-right text-loopa-yellow"></i> Catálogo</a></li>
+                        <li><a href="#vender" class="hover:text-loopa-yellow transition-colors flex items-center gap-2"><i class="ph-bold ph-arrow-right text-loopa-yellow"></i> Vender Ropa</a></li>
+                        <li><a href="javascript:openOutfitModal()" class="hover:text-loopa-yellow transition-colors flex items-center gap-2"><i class="ph-bold ph-arrow-right text-loopa-yellow"></i> AI Stylist</a></li>
+                        <li><a href="#embudo" class="hover:text-loopa-yellow transition-colors flex items-center gap-2"><i class="ph-bold ph-arrow-right text-loopa-yellow"></i> Lista VIP</a></li>
+                    </ul>
+                </div>
+
+                <!-- Columna 3: Soporte -->
+                <div>
+                    <h4 class="font-display font-black text-xl uppercase tracking-widest text-loopa-blue mb-6">Soporte</h4>
+                    <ul class="space-y-4 font-bold text-sm uppercase tracking-wider text-gray-300">
+                        <li><a href="#" class="hover:text-loopa-blue transition-colors flex items-center gap-2"><i class="ph-bold ph-arrow-right text-loopa-blue"></i> Preguntas Frecuentes</a></li>
+                        <li><a href="#" class="hover:text-loopa-blue transition-colors flex items-center gap-2"><i class="ph-bold ph-arrow-right text-loopa-blue"></i> Envíos y Entregas</a></li>
+                        <li><a href="#" class="hover:text-loopa-blue transition-colors flex items-center gap-2"><i class="ph-bold ph-arrow-right text-loopa-blue"></i> Garantía Loopa</a></li>
+                        <li><a href="https://wa.me/573173089057" target="_blank" class="hover:text-loopa-blue transition-colors flex items-center gap-2"><i class="ph-bold ph-arrow-right text-loopa-blue"></i> Contáctanos</a></li>
+                    </ul>
+                </div>
+
+                <!-- Columna 4: Newsletter -->
+                <div>
+                    <h4 class="font-display font-black text-xl uppercase tracking-widest text-loopa-pink mb-6">Newsletter</h4>
+                    <p class="font-bold text-xs uppercase tracking-widest text-gray-400 mb-4">Únete para drops exclusivos y descuentos.</p>
+                    <form class="flex flex-col gap-3" onsubmit="event.preventDefault(); alert('¡Gracias por suscribirte al newsletter! 💌');">
+                        <input type="email" placeholder="TU@EMAIL.COM" required class="bg-transparent border-2 border-gray-600 px-4 py-3 font-bold text-sm focus:outline-none focus:border-loopa-pink focus:bg-white focus:text-loopa-black transition-colors placeholder-gray-600 w-full text-white">
+                        <button type="submit" class="bg-loopa-pink text-loopa-black font-black uppercase tracking-widest py-3 px-4 hover:bg-loopa-yellow hover:translate-x-[2px] hover:-translate-y-[2px] hover:shadow-[3px_3px_0_#FFF] transition-all text-sm border-2 border-transparent hover:border-loopa-black">
+                            Suscribirse
+                        </button>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Bottom Bar (Legal & Copyright) -->
+        <div class="border-t-2 border-gray-800 bg-[#121212] py-6 relative z-10">
+            <div class="max-w-7xl mx-auto px-4 md:px-6 flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="font-bold text-[10px] uppercase tracking-widest text-gray-500">
+                    &copy; 2026 Loopa. Diseñado en el Caribe.
+                </p>
+                <div class="flex gap-6 font-bold text-[10px] uppercase tracking-widest text-gray-500">
+                    <a href="#" class="hover:text-white transition-colors">Términos y Condiciones</a>
+                    <a href="#" class="hover:text-white transition-colors">Política de Privacidad</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Botones Flotantes (Redes) Organizados Uniformemente y con Degradado IG -->
+    <!-- z-[100] asegura que los botones pasen por encima de absolutamente todo el layout -->
+    <div class="fixed bottom-6 right-6 z-[100] flex flex-col items-end gap-4 pointer-events-none">
+        <!-- AI Stylist -->
+        <button onclick="openOutfitModal()" class="pointer-events-auto bg-loopa-yellow text-loopa-black border-4 border-loopa-black w-14 h-14 md:w-16 md:h-16 rounded-full flex items-center justify-center shadow-brutal hover:-translate-y-1 hover:shadow-brutal-lg transition-all relative group">
+            <i class="ph-fill ph-sparkle text-2xl md:text-3xl"></i>
+            <span class="absolute right-[115%] bg-loopa-black text-white text-[10px] px-3 py-1.5 rounded uppercase font-black tracking-widest opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap shadow-brutal-sm">AI Stylist</span>
+        </button>
+        <!-- Instagram -->
+        <a href="https://www.instagram.com/loopa_sm" target="_blank" class="pointer-events-auto bg-gradient-to-tr from-[#f09433] via-[#dc2743] to-[#bc1888] text-white border-4 border-loopa-black w-14 h-14 md:w-16 md:h-16 rounded-full flex items-center justify-center shadow-brutal hover:-translate-y-1 hover:shadow-brutal-lg transition-all relative group">
+            <i class="ph-bold ph-instagram-logo text-2xl md:text-3xl"></i>
+            <span class="absolute right-[115%] bg-loopa-black text-white text-[10px] px-3 py-1.5 rounded uppercase font-black tracking-widest opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap shadow-brutal-sm">Instagram</span>
+        </a>
+        <!-- WhatsApp -->
+        <a href="https://wa.me/573173089057" target="_blank" class="pointer-events-auto bg-[#25D366] text-white border-4 border-loopa-black w-14 h-14 md:w-16 md:h-16 rounded-full flex items-center justify-center shadow-brutal hover:-translate-y-1 hover:shadow-brutal-lg transition-all relative group">
+            <i class="ph-bold ph-whatsapp-logo text-2xl md:text-3xl"></i>
+            <span class="absolute right-[115%] bg-loopa-black text-white text-[10px] px-3 py-1.5 rounded uppercase font-black tracking-widest opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap shadow-brutal-sm">WhatsApp</span>
+        </a>
+    </div>
+
+    <!-- MODALES VARIOS -->
+
+    <!-- Modal Login/Registro -->
+    <div id="auth-modal" class="hidden fixed inset-0 z-[120] bg-loopa-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <!-- Contenido Modal Auth igual al anterior -->
+        <div class="bg-loopa-cream border-4 border-loopa-black rounded-3xl w-full max-w-md overflow-hidden shadow-brutal-lg flex flex-col relative">
+            <button onclick="closeAuthModal()" class="absolute top-4 right-4 text-loopa-black bg-white w-10 h-10 rounded-full border-4 border-loopa-black flex items-center justify-center font-bold text-xl hover:bg-loopa-red hover:text-white transition-colors z-10 shadow-brutal-sm"><i class="ph-bold ph-x"></i></button>
+            <div class="flex border-b-4 border-loopa-black font-display font-black uppercase tracking-widest text-xs">
+                <button onclick="toggleAuthTab('login')" id="tab-login" class="flex-1 py-5 bg-loopa-yellow border-r-4 border-loopa-black text-loopa-black transition-colors">Ingresar</button>
+                <button onclick="toggleAuthTab('register')" id="tab-register" class="flex-1 py-5 bg-white text-gray-400 hover:text-loopa-black transition-colors">Crear Cuenta</button>
+            </div>
+            <div class="p-8 bg-white">
+                <form id="form-login" class="space-y-5" onsubmit="event.preventDefault(); closeAuthModal(); alert('Bienvenido de vuelta a Loopa ✨');">
+                    <div>
+                        <label class="block font-black uppercase text-loopa-black mb-2 text-[10px] tracking-wider">Email</label>
+                        <input type="email" required class="w-full border-4 border-loopa-black rounded-xl px-4 py-3 focus:outline-none focus:bg-loopa-yellow/20 font-bold shadow-brutal-sm text-sm" placeholder="tu@email.com">
+                    </div>
+                    <div>
+                        <label class="block font-black uppercase text-loopa-black mb-2 text-[10px] tracking-wider">Contraseña</label>
+                        <input type="password" required class="w-full border-4 border-loopa-black rounded-xl px-4 py-3 focus:outline-none focus:bg-loopa-yellow/20 font-bold shadow-brutal-sm text-sm" placeholder="••••••••">
+                    </div>
+                    <button type="submit" class="w-full bg-loopa-blue text-white font-black py-4 rounded-xl uppercase tracking-widest text-sm border-4 border-loopa-black shadow-brutal hover:translate-x-[4px] hover:translate-y-[4px] hover:shadow-none transition-all mt-6">Entrar</button>
+                </form>
+                <form id="form-register" class="space-y-5 hidden" onsubmit="event.preventDefault(); closeAuthModal(); alert('¡Cuenta creada exitosamente! Revisa tu email.');">
+                    <div>
+                        <label class="block font-black uppercase text-loopa-black mb-2 text-[10px] tracking-wider">Nombre Completo</label>
+                        <input type="text" required class="w-full border-4 border-loopa-black rounded-xl px-4 py-3 focus:outline-none focus:bg-loopa-pink/20 font-bold shadow-brutal-sm text-sm" placeholder="Maria Perez">
+                    </div>
+                    <div>
+                        <label class="block font-black uppercase text-loopa-black mb-2 text-[10px] tracking-wider">Email</label>
+                        <input type="email" required class="w-full border-4 border-loopa-black rounded-xl px-4 py-3 focus:outline-none focus:bg-loopa-pink/20 font-bold shadow-brutal-sm text-sm" placeholder="tu@email.com">
+                    </div>
+                    <div>
+                        <label class="block font-black uppercase text-loopa-black mb-2 text-[10px] tracking-wider">Contraseña</label>
+                        <input type="password" required class="w-full border-4 border-loopa-black rounded-xl px-4 py-3 focus:outline-none focus:bg-loopa-pink/20 font-bold shadow-brutal-sm text-sm" placeholder="Mínimo 8 caracteres">
+                    </div>
+                    <button type="submit" class="w-full bg-loopa-green text-white font-black py-4 rounded-xl uppercase tracking-widest text-sm border-4 border-loopa-black shadow-brutal hover:translate-x-[4px] hover:translate-y-[4px] hover:shadow-none transition-all mt-6">Unirse a Loopa</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal del Carrito Maximalista con Pagos -->
+    <div id="cart-modal" class="hidden fixed inset-0 z-[110] bg-loopa-black/80 backdrop-blur-md flex justify-end">
+        <div class="w-full max-w-md bg-white border-l-4 border-loopa-black h-full shadow-brutal-lg flex flex-col transform transition-transform duration-300 translate-x-full ml-auto">
+            <div class="p-6 border-b-4 border-loopa-black flex justify-between items-center bg-loopa-yellow">
+                <h2 class="font-display font-black text-2xl text-loopa-black flex items-center gap-2 uppercase tracking-tight">
+                    <i class="ph-bold ph-shopping-cart text-loopa-red text-3xl"></i> Tu Bolsa
+                </h2>
+                <button onclick="closeCart()" class="w-10 h-10 bg-white text-loopa-black border-4 border-loopa-black rounded-full flex items-center justify-center hover:bg-loopa-red hover:text-white shadow-brutal-sm transition-colors"><i class="ph-bold ph-arrow-right text-xl"></i></button>
+            </div>
+            <div id="cart-items" class="flex-1 overflow-y-auto p-6 space-y-4 bg-gray-50">
+                <div class="text-center text-gray-400 mt-10">
+                    <div class="w-24 h-24 mx-auto bg-loopa-cream rounded-full border-4 border-gray-200 flex items-center justify-center mb-4"><i class="ph-bold ph-shopping-cart text-4xl text-gray-300"></i></div>
+                    <p class="font-black uppercase tracking-widest text-xs">Tu bolsa está vacía</p>
+                </div>
+            </div>
+            <div class="bg-white border-t-4 border-loopa-black p-5 border-b-4 border-loopa-black">
+                <p class="text-[10px] font-black uppercase text-loopa-black mb-3 tracking-widest text-center">Métodos de Pago Seguros</p>
+                <div class="grid grid-cols-4 gap-2">
+                    <div class="border-2 border-loopa-black rounded-lg bg-[#2E0B5B] text-white p-2 flex flex-col items-center justify-center cursor-pointer hover:-translate-y-1 hover:shadow-brutal-sm transition-all"><span class="font-black text-[10px] uppercase">Nequi</span></div>
+                    <div class="border-2 border-loopa-black rounded-lg bg-[#FFD100] text-black p-2 flex flex-col items-center justify-center cursor-pointer hover:-translate-y-1 hover:shadow-brutal-sm transition-all"><span class="font-black text-[9px] leading-tight text-center uppercase">Banco<br>lombia</span></div>
+                    <div class="border-2 border-loopa-black rounded-lg bg-white text-[#00266F] p-2 flex flex-col items-center justify-center cursor-pointer hover:-translate-y-1 hover:shadow-brutal-sm transition-all"><span class="font-black text-[9px] leading-tight text-center uppercase">Banco<br>Bogotá</span></div>
+                    <div class="border-2 border-loopa-black rounded-lg bg-white p-2 flex flex-col items-center justify-center cursor-pointer hover:-translate-y-1 hover:shadow-brutal-sm transition-all"><span class="font-black text-[#1C518D] text-[10px] uppercase">PSE</span></div>
+                </div>
+            </div>
+            <div class="p-6 bg-[#FAFAFA]">
+                <div class="flex justify-between items-end mb-6">
+                    <span class="font-black text-sm uppercase tracking-widest text-gray-500">Total<br>Estimado</span>
+                    <span id="cart-total" class="font-display font-black text-4xl text-loopa-black">$0</span>
+                </div>
+                <button onclick="closeCart(); location.href='#embudo'" class="w-full bg-loopa-green text-white py-5 rounded-xl font-black uppercase text-sm tracking-widest border-4 border-loopa-black shadow-brutal hover:translate-x-[4px] hover:translate-y-[4px] hover:shadow-none transition-all flex justify-center items-center gap-2">
+                    <i class="ph-bold ph-lock-key text-xl"></i> Pagar Ahora
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- CATÁLOGO MAXIMALISTA EXPANDIDO CON IA INTEGRADA -->
+    <div id="catalog-modal" class="hidden fixed inset-0 z-[100] bg-loopa-black/90 backdrop-blur-sm overflow-y-auto p-4 md:p-8">
+        <div class="max-w-7xl mx-auto my-4 bg-white border-4 border-loopa-black rounded-[3rem] shadow-brutal-lg p-6 md:p-10 relative">
+            <button onclick="closeCatalog()" class="absolute top-6 right-6 w-12 h-12 bg-white border-4 border-loopa-black rounded-full text-xl font-bold flex items-center justify-center hover:bg-loopa-red hover:text-white shadow-brutal-sm transition-colors z-20"><i class="ph-bold ph-x"></i></button>
+            <h2 class="font-display font-black text-4xl md:text-6xl uppercase mb-10 text-loopa-black drop-shadow-[4px_4px_0_#F2D479]">Catálogo Drop 01</h2>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+                
+                <!-- Item 1 -->
+                <div class="border-4 border-loopa-black rounded-2xl overflow-hidden bg-white shadow-brutal flex flex-col group relative">
+                    <div class="h-64 bg-gray-200 border-b-4 border-loopa-black relative overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1551028719-00167b16eac5?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Chaqueta Bomber" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute top-3 left-3 bg-loopa-green border-2 border-loopa-black text-white font-black px-3 py-1 text-[10px] uppercase shadow-brutal-sm transform -rotate-2">100% Higienizado</div>
+                        <div class="absolute bottom-3 left-3 bg-white border-2 border-loopa-black font-black px-2 py-1 text-[10px] uppercase shadow-brutal-sm">Talla L</div>
+                    </div>
+                    <div class="p-5 flex flex-col flex-1">
+                        <h3 class="font-display font-black text-xl uppercase leading-tight mb-1">Chaqueta Bomber</h3>
+                        <p class="font-black text-loopa-red text-2xl mb-3">$95.000</p>
+
+                        <!-- NUEVO: Medidas Exactas Modal -->
+                        <div class="grid grid-cols-2 gap-2 mb-4">
+                            <div class="bg-loopa-yellow border-2 border-loopa-black px-2 py-1 rounded-lg shadow-brutal-sm flex flex-col items-center justify-center text-center">
+                                <span class="block text-[8px] font-black uppercase tracking-widest text-loopa-black mb-0.5">Pecho</span>
+                                <span class="block text-xs font-black text-loopa-black">58<span class="text-[8px] ml-0.5">CM</span></span>
+                            </div>
+                            <div class="bg-white border-2 border-loopa-black px-2 py-1 rounded-lg shadow-brutal-sm flex flex-col items-center justify-center text-center">
+                                <span class="block text-[8px] font-black uppercase tracking-widest text-gray-500 mb-0.5">Largo</span>
+                                <span class="block text-xs font-black text-loopa-black">70<span class="text-[8px] ml-0.5">CM</span></span>
+                            </div>
+                            <div class="bg-white border-2 border-loopa-black px-2 py-1 rounded-lg shadow-brutal-sm flex flex-col items-center justify-center text-center">
+                                <span class="block text-[8px] font-black uppercase tracking-widest text-gray-500 mb-0.5">Hombro</span>
+                                <span class="block text-xs font-black text-loopa-black">50<span class="text-[8px] ml-0.5">CM</span></span>
+                            </div>
+                            <div class="bg-white border-2 border-loopa-black px-2 py-1 rounded-lg shadow-brutal-sm flex flex-col items-center justify-center text-center">
+                                <span class="block text-[8px] font-black uppercase tracking-widest text-gray-500 mb-0.5">Manga</span>
+                                <span class="block text-xs font-black text-loopa-black">65<span class="text-[8px] ml-0.5">CM</span></span>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-gray-50 border-2 border-loopa-black p-2.5 rounded-lg mb-4 shadow-brutal-sm relative">
+                            <span class="absolute -top-2.5 left-2 bg-loopa-yellow text-loopa-black font-black text-[8px] uppercase tracking-widest px-2 py-0.5 border-2 border-loopa-black rounded-full">Trazabilidad</span>
+                            <ul class="text-[8px] font-bold uppercase tracking-widest text-gray-500 space-y-1 mt-1">
+                                <li class="flex items-center gap-1"><i class="ph-bold ph-map-pin text-loopa-blue"></i> Origen: <span class="text-loopa-black ml-auto">Bogotá</span></li>
+                                <li class="flex items-center gap-1"><i class="ph-bold ph-tag text-loopa-red"></i> Estado: <span class="text-loopa-black ml-auto">10/10</span></li>
+                            </ul>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-2 mt-auto">
+                            <button onclick="openItemAI('Chaqueta Bomber')" class="py-3 bg-loopa-yellow border-2 border-loopa-black text-loopa-black font-black uppercase text-[10px] rounded-lg shadow-brutal-sm hover:-translate-y-1 transition-all flex items-center justify-center gap-1">
+                                <i class="ph-fill ph-sparkle text-sm"></i> Stylist IA
+                            </button>
+                            <button onclick="addToCart(event, 95000, 'Chaqueta Bomber')" class="py-3 bg-loopa-black text-white font-black uppercase text-[10px] rounded-lg hover:bg-loopa-blue transition-colors flex items-center justify-center">
+                                Comprar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 2 -->
+                <div class="border-4 border-loopa-black rounded-2xl overflow-hidden bg-white shadow-brutal flex flex-col group relative">
+                    <div class="h-64 bg-gray-200 border-b-4 border-loopa-black relative overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Hoodie Oversize" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute top-3 left-3 bg-loopa-green border-2 border-loopa-black text-white font-black px-3 py-1 text-[10px] uppercase shadow-brutal-sm transform -rotate-2">100% Higienizado</div>
+                        <div class="absolute bottom-3 left-3 bg-white border-2 border-loopa-black font-black px-2 py-1 text-[10px] uppercase shadow-brutal-sm">Talla M</div>
+                    </div>
+                    <div class="p-5 flex flex-col flex-1">
+                        <h3 class="font-display font-black text-xl uppercase leading-tight mb-1">Hoodie Blank Core</h3>
+                        <p class="font-black text-loopa-red text-2xl mb-3">$75.000</p>
+                        
+                        <!-- NUEVO: Medidas Exactas Modal -->
+                        <div class="grid grid-cols-2 gap-2 mb-4">
+                            <div class="bg-loopa-yellow border-2 border-loopa-black px-2 py-1 rounded-lg shadow-brutal-sm flex flex-col items-center justify-center text-center">
+                                <span class="block text-[8px] font-black uppercase tracking-widest text-loopa-black mb-0.5">Pecho</span>
+                                <span class="block text-xs font-black text-loopa-black">55<span class="text-[8px] ml-0.5">CM</span></span>
+                            </div>
+                            <div class="bg-white border-2 border-loopa-black px-2 py-1 rounded-lg shadow-brutal-sm flex flex-col items-center justify-center text-center">
+                                <span class="block text-[8px] font-black uppercase tracking-widest text-gray-500 mb-0.5">Largo</span>
+                                <span class="block text-xs font-black text-loopa-black">68<span class="text-[8px] ml-0.5">CM</span></span>
+                            </div>
+                            <div class="bg-white border-2 border-loopa-black px-2 py-1 rounded-lg shadow-brutal-sm flex flex-col items-center justify-center text-center">
+                                <span class="block text-[8px] font-black uppercase tracking-widest text-gray-500 mb-0.5">Hombro</span>
+                                <span class="block text-xs font-black text-loopa-black">48<span class="text-[8px] ml-0.5">CM</span></span>
+                            </div>
+                            <div class="bg-white border-2 border-loopa-black px-2 py-1 rounded-lg shadow-brutal-sm flex flex-col items-center justify-center text-center">
+                                <span class="block text-[8px] font-black uppercase tracking-widest text-gray-500 mb-0.5">Manga</span>
+                                <span class="block text-xs font-black text-loopa-black">62<span class="text-[8px] ml-0.5">CM</span></span>
+                            </div>
+                        </div>
+
+                        <div class="bg-gray-50 border-2 border-loopa-black p-2.5 rounded-lg mb-4 shadow-brutal-sm relative">
+                            <span class="absolute -top-2.5 left-2 bg-loopa-yellow text-loopa-black font-black text-[8px] uppercase tracking-widest px-2 py-0.5 border-2 border-loopa-black rounded-full">Trazabilidad</span>
+                            <ul class="text-[8px] font-bold uppercase tracking-widest text-gray-500 space-y-1 mt-1">
+                                <li class="flex items-center gap-1"><i class="ph-bold ph-map-pin text-loopa-blue"></i> Origen: <span class="text-loopa-black ml-auto">Medellín</span></li>
+                                <li class="flex items-center gap-1"><i class="ph-bold ph-tag text-loopa-red"></i> Estado: <span class="text-loopa-black ml-auto">9/10</span></li>
+                            </ul>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-2 mt-auto">
+                            <button onclick="openItemAI('Hoodie Blank Core')" class="py-3 bg-loopa-yellow border-2 border-loopa-black text-loopa-black font-black uppercase text-[10px] rounded-lg shadow-brutal-sm hover:-translate-y-1 transition-all flex items-center justify-center gap-1">
+                                <i class="ph-fill ph-sparkle text-sm"></i> Stylist IA
+                            </button>
+                            <button onclick="addToCart(event, 75000, 'Hoodie Blank Core')" class="py-3 bg-loopa-black text-white font-black uppercase text-[10px] rounded-lg hover:bg-loopa-blue transition-colors flex items-center justify-center">
+                                Comprar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 3 -->
+                <div class="border-4 border-loopa-black rounded-2xl overflow-hidden bg-white shadow-brutal flex flex-col group relative">
+                    <div class="h-64 bg-gray-200 border-b-4 border-loopa-black relative overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1541099649105-f69ad21f3246?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Pantalón Denim" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute top-3 left-3 bg-loopa-green border-2 border-loopa-black text-white font-black px-3 py-1 text-[10px] uppercase shadow-brutal-sm transform -rotate-2">100% Higienizado</div>
+                        <div class="absolute bottom-3 left-3 bg-white border-2 border-loopa-black font-black px-2 py-1 text-[10px] uppercase shadow-brutal-sm">Talla 32 / W:40cm</div>
+                    </div>
+                    <div class="p-5 flex flex-col flex-1">
+                        <h3 class="font-display font-black text-xl uppercase leading-tight mb-1">Jeans Y2K Cargo</h3>
+                        <p class="font-black text-loopa-red text-2xl mb-3">$85.000</p>
+                        
+                        <!-- NUEVO: Medidas Exactas Modal Bottoms -->
+                        <div class="grid grid-cols-2 gap-2 mb-4">
+                            <div class="bg-loopa-yellow border-2 border-loopa-black px-2 py-1 rounded-lg shadow-brutal-sm flex flex-col items-center justify-center text-center">
+                                <span class="block text-[8px] font-black uppercase tracking-widest text-loopa-black mb-0.5">Cintura</span>
+                                <span class="block text-xs font-black text-loopa-black">42<span class="text-[8px] ml-0.5">CM</span></span>
+                            </div>
+                            <div class="bg-white border-2 border-loopa-black px-2 py-1 rounded-lg shadow-brutal-sm flex flex-col items-center justify-center text-center">
+                                <span class="block text-[8px] font-black uppercase tracking-widest text-gray-500 mb-0.5">Cadera</span>
+                                <span class="block text-xs font-black text-loopa-black">52<span class="text-[8px] ml-0.5">CM</span></span>
+                            </div>
+                            <div class="bg-white border-2 border-loopa-black px-2 py-1 rounded-lg shadow-brutal-sm flex flex-col items-center justify-center text-center">
+                                <span class="block text-[8px] font-black uppercase tracking-widest text-gray-500 mb-0.5">Tiro</span>
+                                <span class="block text-xs font-black text-loopa-black">30<span class="text-[8px] ml-0.5">CM</span></span>
+                            </div>
+                            <div class="bg-white border-2 border-loopa-black px-2 py-1 rounded-lg shadow-brutal-sm flex flex-col items-center justify-center text-center">
+                                <span class="block text-[8px] font-black uppercase tracking-widest text-gray-500 mb-0.5">Largo</span>
+                                <span class="block text-xs font-black text-loopa-black">105<span class="text-[8px] ml-0.5">CM</span></span>
+                            </div>
+                        </div>
+
+                        <div class="bg-gray-50 border-2 border-loopa-black p-2.5 rounded-lg mb-4 shadow-brutal-sm relative">
+                            <span class="absolute -top-2.5 left-2 bg-loopa-yellow text-loopa-black font-black text-[8px] uppercase tracking-widest px-2 py-0.5 border-2 border-loopa-black rounded-full">Trazabilidad</span>
+                            <ul class="text-[8px] font-bold uppercase tracking-widest text-gray-500 space-y-1 mt-1">
+                                <li class="flex items-center gap-1"><i class="ph-bold ph-map-pin text-loopa-blue"></i> Origen: <span class="text-loopa-black ml-auto">Barranquilla</span></li>
+                                <li class="flex items-center gap-1"><i class="ph-bold ph-tag text-loopa-red"></i> Estado: <span class="text-loopa-black ml-auto">9.5/10</span></li>
+                            </ul>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-2 mt-auto">
+                            <button onclick="openItemAI('Jeans Y2K Cargo')" class="py-3 bg-loopa-yellow border-2 border-loopa-black text-loopa-black font-black uppercase text-[10px] rounded-lg shadow-brutal-sm hover:-translate-y-1 transition-all flex items-center justify-center gap-1">
+                                <i class="ph-fill ph-sparkle text-sm"></i> Stylist IA
+                            </button>
+                            <button onclick="addToCart(event, 85000, 'Jeans Y2K Cargo')" class="py-3 bg-loopa-black text-white font-black uppercase text-[10px] rounded-lg hover:bg-loopa-blue transition-colors flex items-center justify-center">
+                                Comprar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 4 -->
+                <div class="border-4 border-loopa-black rounded-2xl overflow-hidden bg-white shadow-brutal flex flex-col group relative">
+                    <div class="h-64 bg-gray-200 border-b-4 border-loopa-black relative overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1503341455253-b2e723bb3dbb?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="T-Shirt" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute top-3 left-3 bg-loopa-green border-2 border-loopa-black text-white font-black px-3 py-1 text-[10px] uppercase shadow-brutal-sm transform -rotate-2">100% Higienizado</div>
+                        <div class="absolute bottom-3 left-3 bg-white border-2 border-loopa-black font-black px-2 py-1 text-[10px] uppercase shadow-brutal-sm">Talla S</div>
+                    </div>
+                    <div class="p-5 flex flex-col flex-1">
+                        <h3 class="font-display font-black text-xl uppercase leading-tight mb-1">Camiseta Graphic Boxy</h3>
+                        <p class="font-black text-loopa-red text-2xl mb-3">$45.000</p>
+                        
+                        <!-- NUEVO: Medidas Ultra Detalladas 2x2 -->
+                        <div class="grid grid-cols-2 gap-2 mb-4">
+                            <div class="bg-loopa-yellow border-2 border-loopa-black px-2 py-1 rounded-lg shadow-brutal-sm flex flex-col items-center justify-center text-center">
+                                <span class="block text-[8px] font-black uppercase tracking-widest text-loopa-black mb-0.5">Pecho</span>
+                                <span class="block text-xs font-black text-loopa-black">52<span class="text-[8px] ml-0.5">CM</span></span>
+                            </div>
+                            <div class="bg-white border-2 border-loopa-black px-2 py-1 rounded-lg shadow-brutal-sm flex flex-col items-center justify-center text-center">
+                                <span class="block text-[8px] font-black uppercase tracking-widest text-gray-500 mb-0.5">Largo</span>
+                                <span class="block text-xs font-black text-loopa-black">72<span class="text-[8px] ml-0.5">CM</span></span>
+                            </div>
+                            <div class="bg-white border-2 border-loopa-black px-2 py-1 rounded-lg shadow-brutal-sm flex flex-col items-center justify-center text-center">
+                                <span class="block text-[8px] font-black uppercase tracking-widest text-gray-500 mb-0.5">Hombro</span>
+                                <span class="block text-xs font-black text-loopa-black">46<span class="text-[8px] ml-0.5">CM</span></span>
+                            </div>
+                            <div class="bg-white border-2 border-loopa-black px-2 py-1 rounded-lg shadow-brutal-sm flex flex-col items-center justify-center text-center">
+                                <span class="block text-[8px] font-black uppercase tracking-widest text-gray-500 mb-0.5">Manga</span>
+                                <span class="block text-xs font-black text-loopa-black">22<span class="text-[8px] ml-0.5">CM</span></span>
+                            </div>
+                        </div>
+
+                        <div class="bg-gray-50 border-2 border-loopa-black p-2.5 rounded-lg mb-4 shadow-brutal-sm relative">
+                            <span class="absolute -top-2.5 left-2 bg-loopa-yellow text-loopa-black font-black text-[8px] uppercase tracking-widest px-2 py-0.5 border-2 border-loopa-black rounded-full">Trazabilidad</span>
+                            <ul class="text-[8px] font-bold uppercase tracking-widest text-gray-500 space-y-1 mt-1">
+                                <li class="flex items-center gap-1"><i class="ph-bold ph-map-pin text-loopa-blue"></i> Origen: <span class="text-loopa-black ml-auto">Cali</span></li>
+                                <li class="flex items-center gap-1"><i class="ph-bold ph-tag text-loopa-red"></i> Estado: <span class="text-loopa-black ml-auto">10/10</span></li>
+                            </ul>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-2 mt-auto">
+                            <button onclick="openItemAI('Camiseta Graphic Boxy')" class="py-3 bg-loopa-yellow border-2 border-loopa-black text-loopa-black font-black uppercase text-[10px] rounded-lg shadow-brutal-sm hover:-translate-y-1 transition-all flex items-center justify-center gap-1">
+                                <i class="ph-fill ph-sparkle text-sm"></i> Stylist IA
+                            </button>
+                            <button onclick="addToCart(event, 45000, 'Camiseta Graphic Boxy')" class="py-3 bg-loopa-black text-white font-black uppercase text-[10px] rounded-lg hover:bg-loopa-blue transition-colors flex items-center justify-center">
+                                Comprar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL ESPECÍFICO IA PARA COMBINAR ROPA DEL CATÁLOGO -->
+    <div id="ai-item-modal" class="hidden fixed inset-0 z-[130] bg-loopa-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white border-4 border-loopa-black rounded-[2rem] w-full max-w-sm overflow-hidden shadow-brutal-lg relative">
+            <button onclick="closeItemAI()" class="absolute top-3 right-3 text-loopa-black bg-white border-2 border-loopa-black w-8 h-8 rounded-full flex items-center justify-center font-bold shadow-brutal-sm hover:scale-110 z-10"><i class="ph-bold ph-x text-sm"></i></button>
+            <div class="bg-loopa-blue p-5 text-center border-b-4 border-loopa-black relative overflow-hidden">
+                <i class="ph-fill ph-sparkle text-4xl text-loopa-yellow animate-bounce-slow relative z-10"></i>
+                <h3 class="font-display font-black text-2xl uppercase text-white mt-2 relative z-10" id="ai-item-title">Item</h3>
+                <!-- Decoración fondo -->
+                <div class="absolute -right-10 -bottom-10 w-32 h-32 bg-loopa-pink rounded-full blur-2xl opacity-50"></div>
+            </div>
+            <div class="p-6 text-sm text-loopa-black font-medium leading-relaxed bg-[#FAFAFA]" id="ai-item-content">
+                <!-- Se llena con JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL GENERAL OUTFIT AI MEJORADO -->
+    <div id="ai-outfit-modal" class="hidden fixed inset-0 z-[120] bg-loopa-black/80 backdrop-blur-md flex items-center justify-center p-4">
+        <div class="bg-white border-4 border-loopa-black rounded-3xl w-full max-w-lg overflow-hidden shadow-brutal-lg flex flex-col max-h-[90vh]">
+            <div class="bg-loopa-pink p-6 text-loopa-black text-center relative border-b-4 border-loopa-black">
+                <button onclick="closeOutfitModal()" class="absolute top-4 right-4 text-loopa-black bg-white border-4 border-loopa-black w-10 h-10 rounded-full flex items-center justify-center font-bold shadow-brutal-sm hover:scale-110 transition-transform"><i class="ph-bold ph-x text-xl"></i></button>
+                <i class="ph-fill ph-sparkle text-5xl text-loopa-yellow mb-2 animate-bounce-slow drop-shadow-[2px_2px_0_#2D2D2D]"></i>
+                <h2 class="font-display font-black text-3xl uppercase">Magic Outfit AI</h2>
+                <p class="text-xs font-bold uppercase tracking-widest mt-2 border-2 border-loopa-black bg-white inline-block px-3 py-1 rounded-full shadow-sm">Asistente Estilista</p>
+            </div>
+            <div class="p-6 flex flex-col flex-1 overflow-hidden bg-[#FAFAFA]">
+                <label class="block text-[10px] font-black uppercase text-loopa-black mb-2 tracking-widest">¿Cuál es tu plan o el clima?</label>
+                <input type="text" id="ai-outfit-input" placeholder="Ej: Fiesta de noche, Cita en café, Clima cálido..." class="w-full border-4 border-loopa-black rounded-xl px-4 py-4 mb-4 focus:border-loopa-blue focus:bg-white outline-none font-bold text-sm shadow-brutal-sm transition-colors">
+                
+                <button onclick="generateOutfit()" id="btn-generate-outfit" class="w-full bg-loopa-red text-white py-4 rounded-xl font-black uppercase tracking-widest text-sm border-4 border-loopa-black shadow-brutal hover:translate-x-[4px] hover:translate-y-[4px] hover:shadow-none transition-all flex justify-center items-center gap-2 flex-shrink-0">
+                    <i class="ph-bold ph-magic-wand text-xl"></i> Crear mi look
+                </button>
+                
+                <div id="ai-outfit-result" class="mt-6 hidden flex-1 overflow-y-auto">
+                    <!-- IA Response Renders Here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // === URL OFICIAL DE TU GOOGLE APPS SCRIPT ===
+        const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzIzGW0J4R3o449cg7raGyiEMwo9dakyU_eZRzHhy0GhaJt5E8oJXUhULlg3xQDjQly/exec';
+
+        // Lógica Auth Modal (Maximalista)
+        function openAuthModal() {
+            document.getElementById('auth-modal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+            document.getElementById('form-login').classList.remove('hidden');
+            if(document.getElementById('form-register')) document.getElementById('form-register').classList.add('hidden');
+        }
+
+        function closeAuthModal() {
+            document.getElementById('auth-modal').classList.add('hidden');
+            if (document.getElementById('catalog-modal').classList.contains('hidden') && document.getElementById('cart-modal').classList.contains('hidden')) {
+                document.body.style.overflow = 'auto';
+            }
+        }
+
+        function toggleAuthTab(tab) {
+            const loginForm = document.getElementById('form-login');
+            const registerForm = document.getElementById('form-register');
+            const btnLogin = document.getElementById('tab-login');
+            const btnRegister = document.getElementById('tab-register');
+
+            if (tab === 'login') {
+                loginForm.classList.remove('hidden');
+                registerForm.classList.add('hidden');
+                btnLogin.classList.add('bg-loopa-yellow', 'text-loopa-black');
+                btnLogin.classList.remove('bg-white', 'text-gray-400');
+                btnRegister.classList.remove('bg-loopa-yellow', 'text-loopa-black');
+                btnRegister.classList.add('bg-white', 'text-gray-400');
+            } else {
+                registerForm.classList.remove('hidden');
+                loginForm.classList.add('hidden');
+                btnRegister.classList.add('bg-loopa-yellow', 'text-loopa-black');
+                btnRegister.classList.remove('bg-white', 'text-gray-400');
+                btnLogin.classList.remove('bg-loopa-yellow', 'text-loopa-black');
+                btnLogin.classList.add('bg-white', 'text-gray-400');
+            }
+        }
+
+        // Embudo VIP Logic
+        document.getElementById('funnel-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const form = this;
+            const btn = form.querySelector('button[type="submit"]');
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '<i class="ph-bold ph-spinner animate-spin text-xl"></i> Enviando...';
+            
+            const formData = new FormData(form);
+            fetch(GOOGLE_SCRIPT_URL, { method: 'POST', mode: 'no-cors', body: formData })
+            .then(() => {
+                form.classList.add('hidden');
+                document.getElementById('success-state').classList.remove('hidden');
+                document.getElementById('success-state').classList.add('flex');
+            })
+            .catch(error => {
+                btn.innerHTML = originalText;
+                alert('Hubo un error de conexión.');
+            });
+        });
+
+        // Lógica del Carrito y Catálogo
+        let cart = [];
+        let cartTotal = 0;
+
+        function addToCart(event, price, name) {
+            cart.push({price, name});
+            cartTotal += price;
+            updateCartUI();
+            
+            const btn = event.currentTarget;
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '<i class="ph-bold ph-check text-lg"></i> Listo';
+            btn.classList.add('bg-loopa-green');
+            btn.classList.remove('bg-loopa-black');
+            
+            setTimeout(() => {
+                btn.innerHTML = originalText;
+                btn.classList.remove('bg-loopa-green');
+                btn.classList.add('bg-loopa-black');
+            }, 1000);
+        }
+
+        function updateCartUI() {
+            const badge = document.getElementById('cart-badge');
+            const container = document.getElementById('cart-items');
+            const totalEl = document.getElementById('cart-total');
+
+            if(cart.length > 0) {
+                badge.classList.remove('hidden');
+                badge.innerText = cart.length;
+                container.innerHTML = cart.map((item, index) => `
+                    <div class="flex justify-between items-center p-4 border-4 border-loopa-black rounded-xl bg-white shadow-brutal-sm font-black uppercase text-xs">
+                        <span>${item.name}</span>
+                        <div class="flex items-center gap-3">
+                            <span class="text-loopa-red text-sm">$${item.price.toLocaleString('es-CO')}</span>
+                            <button onclick="removeFromCart(${index})" class="w-8 h-8 flex items-center justify-center bg-gray-100 rounded border-2 border-transparent hover:border-loopa-red hover:text-loopa-red transition-all"><i class="ph-bold ph-trash"></i></button>
+                        </div>
+                    </div>
+                `).join('');
+            } else {
+                badge.classList.add('hidden');
+                container.innerHTML = `<div class="text-center text-gray-400 mt-10"><div class="w-24 h-24 mx-auto bg-loopa-cream rounded-full border-4 border-gray-200 flex items-center justify-center mb-4"><i class="ph-bold ph-shopping-cart text-4xl text-gray-300"></i></div><p class="font-black uppercase tracking-widest text-xs">Tu bolsa está vacía</p></div>`;
+            }
+            totalEl.innerText = `$${cartTotal.toLocaleString('es-CO')}`;
+        }
+
+        function removeFromCart(index) {
+            cartTotal -= cart[index].price;
+            cart.splice(index, 1);
+            updateCartUI();
+        }
+
+        function openCart() {
+            const modal = document.getElementById('cart-modal');
+            const content = modal.querySelector('div.w-full');
+            modal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+            setTimeout(() => content.classList.remove('translate-x-full'), 10);
+        }
+        
+        function closeCart() {
+            const modal = document.getElementById('cart-modal');
+            const content = modal.querySelector('div.w-full');
+            content.classList.add('translate-x-full');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                if (document.getElementById('catalog-modal').classList.contains('hidden')) {
+                    document.body.style.overflow = 'auto';
+                }
+            }, 300);
+        }
+
+        function openCatalog() { document.getElementById('catalog-modal').classList.remove('hidden'); document.body.style.overflow = 'hidden'; }
+        function closeCatalog() { document.getElementById('catalog-modal').classList.add('hidden'); document.body.style.overflow = 'auto'; }
+
+        // IA Outfit Generator General (Mejorado con UI en formato "Tarjeta de Look")
+        function openOutfitModal() { document.getElementById('ai-outfit-modal').classList.remove('hidden'); document.body.style.overflow = 'hidden'; }
+        function closeOutfitModal() { document.getElementById('ai-outfit-modal').classList.add('hidden'); document.body.style.overflow = 'auto'; }
+
+        async function generateOutfit() {
+            const input = document.getElementById('ai-outfit-input').value.trim();
+            if (!input) return;
+            
+            const btn = document.getElementById('btn-generate-outfit');
+            const resultDiv = document.getElementById('ai-outfit-result');
+            
+            btn.innerHTML = '<i class="ph-bold ph-spinner animate-spin text-xl"></i> Diseñando...';
+            btn.disabled = true;
+            resultDiv.classList.remove('hidden');
+            resultDiv.innerHTML = '<div class="flex flex-col items-center justify-center py-10 opacity-80"><i class="ph-fill ph-sparkle animate-spin text-5xl text-loopa-red mb-3"></i><p class="font-black uppercase tracking-widest text-[10px] bg-white border-2 border-loopa-black px-3 py-1 rounded-full shadow-sm">Analizando paletas y clima...</p></div>';
+            
+            setTimeout(() => {
+                resultDiv.innerHTML = `
+                    <div class="border-4 border-loopa-black rounded-2xl p-5 bg-white shadow-brutal text-left relative overflow-hidden">
+                        <div class="absolute -top-6 -right-6 w-20 h-20 bg-loopa-yellow rounded-full blur-xl opacity-50"></div>
+                        <p class="bg-loopa-black text-loopa-yellow inline-block px-3 py-1 text-[10px] uppercase font-black mb-4 border-2 border-loopa-black transform -rotate-2 shadow-brutal-sm">✨ Look Sugerido</p>
+                        
+                        <div class="space-y-4 relative z-10">
+                            <!-- Pieza 1 -->
+                            <div class="bg-[#FAFAFA] border-2 border-loopa-black p-3 rounded-xl flex gap-3 items-center">
+                                <div class="bg-loopa-blue text-white w-10 h-10 rounded-full flex items-center justify-center font-black shrink-0 border-2 border-loopa-black text-lg">1</div>
+                                <div>
+                                    <p class="font-black text-xs uppercase text-loopa-black">Parte Superior</p>
+                                    <p class="text-[10px] font-bold text-gray-600 leading-tight mt-1">Busca una <strong class="text-loopa-blue">Camisa de Lino Oversize</strong> en el catálogo. Ideal para no sudar con este clima.</p>
+                                </div>
+                            </div>
+                            
+                            <!-- Pieza 2 -->
+                            <div class="bg-[#FAFAFA] border-2 border-loopa-black p-3 rounded-xl flex gap-3 items-center">
+                                <div class="bg-loopa-red text-white w-10 h-10 rounded-full flex items-center justify-center font-black shrink-0 border-2 border-loopa-black text-lg">2</div>
+                                <div>
+                                    <p class="font-black text-xs uppercase text-loopa-black">Parte Inferior</p>
+                                    <p class="text-[10px] font-bold text-gray-600 leading-tight mt-1">Combina con un <strong class="text-loopa-red">Pantalón Dril Ligero</strong> en tonos beige o caqui para crear buen contraste.</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <button onclick="closeOutfitModal(); openCatalog()" class="mt-6 w-full bg-loopa-green border-4 border-loopa-black py-3 rounded-xl font-black uppercase text-xs tracking-widest text-white hover:bg-loopa-black transition-colors shadow-brutal-sm flex items-center justify-center gap-2">
+                            Buscar en Catálogo <i class="ph-bold ph-magnifying-glass"></i>
+                        </button>
+                    </div>
+                `;
+                btn.innerHTML = '<i class="ph-bold ph-magic-wand text-xl"></i> Crear Look';
+                btn.disabled = false;
+            }, 2500);
+        }
+
+        // IA Item Específico (Con diseño brutalista para la tarjeta)
+        function openItemAI(itemName) {
+            const modal = document.getElementById('ai-item-modal');
+            const title = document.getElementById('ai-item-title');
+            const content = document.getElementById('ai-item-content');
+            
+            title.innerText = itemName;
+            content.innerHTML = '<div class="flex justify-center py-10"><i class="ph-bold ph-spinner animate-spin text-5xl text-loopa-yellow drop-shadow-md"></i></div>';
+            modal.classList.remove('hidden');
+            
+            setTimeout(() => {
+                content.innerHTML = `
+                    <div class="space-y-4 text-left relative">
+                        <span class="bg-white border-2 border-loopa-black font-black uppercase text-[10px] tracking-widest text-loopa-blue px-3 py-1 rounded-full shadow-brutal-sm inline-block mb-2">Combinación Ideal</span>
+                        <ul class="list-none space-y-4 mt-2">
+                            <li class="flex items-start gap-3 bg-white p-3 rounded-xl border-2 border-gray-200">
+                                <i class="ph-fill ph-check-circle text-loopa-green text-xl mt-0.5"></i> 
+                                <span class="text-xs font-bold text-gray-700">Usa colores neutros sólidos (blanco, gris o negro) para dejar que esta prenda sea el centro de atención.</span>
+                            </li>
+                            <li class="flex items-start gap-3 bg-white p-3 rounded-xl border-2 border-gray-200">
+                                <i class="ph-fill ph-check-circle text-loopa-green text-xl mt-0.5"></i> 
+                                <span class="text-xs font-bold text-gray-700">Calzado tipo "Chunky" (Tenis gruesos o botas urbanas) para balancear bien las proporciones de este corte.</span>
+                            </li>
+                            <li class="flex items-start gap-3 bg-white p-3 rounded-xl border-2 border-gray-200">
+                                <i class="ph-fill ph-check-circle text-loopa-green text-xl mt-0.5"></i> 
+                                <span class="text-xs font-bold text-gray-700">Acompaña con accesorios metálicos en color plata o anillos gruesos de estilo streetwear.</span>
+                            </li>
+                        </ul>
+                    </div>
+                `;
+            }, 1500);
+        }
+
+        function closeItemAI() {
+            document.getElementById('ai-item-modal').classList.add('hidden');
+        }
+    </script>
+</body>
+</html>
